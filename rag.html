@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RAG — AI Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0f1117;--bg2:#181c27;--bg3:#1e2436;--card:#1a1f31;--border:#2a3050;--accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--accent4:#ffd166;--text:#e8eaf6;--text-muted:#8892b0;--text-dim:#3a4260;--code-bg:#0d1117;--nav-h:64px;--radius:12px;--radius-sm:6px;--shadow:0 4px 24px rgba(0,0,0,.4);--font-head:'Sora','Segoe UI',sans-serif;--font-body:'Inter','Segoe UI',sans-serif;--font-mono:'JetBrains Mono','Fira Code',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 2rem;gap:1.5rem}
+.nav-brand{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--accent);text-decoration:none;margin-right:auto}
+.nav-brand span{color:var(--accent2)}
+.nav-links{display:flex;gap:.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:500;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--border)}
+.nav-links a.active{color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;border:none;background:none}
+.hamburger span{width:22px;height:2px;background:var(--text-muted);border-radius:2px}
+.progress-bar{height:3px;background:var(--border)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.page-layout{display:grid;grid-template-columns:240px 1fr;max-width:1200px;margin:0 auto}
+.sidebar{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;padding:2rem 1.5rem;border-right:1px solid var(--border)}
+.sidebar h4{font-family:var(--font-head);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:1rem;font-weight:700}
+.toc{list-style:none}
+.toc a{display:block;color:var(--text-muted);text-decoration:none;font-size:.85rem;padding:.35rem .75rem;border-radius:var(--radius-sm);margin-bottom:.1rem;border-left:2px solid transparent;transition:all .2s}
+.toc a:hover{color:var(--text);border-left-color:var(--accent)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(108,99,255,.08)}
+.content{padding:3rem 3rem 3rem 4rem;min-width:0}
+.page-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent3);background:rgba(255,107,107,.1);padding:.3rem .75rem;border-radius:20px;margin-bottom:1rem}
+h1{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;margin-bottom:1rem;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(135deg,var(--accent3),var(--accent4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-family:var(--font-head);font-size:1.7rem;font-weight:800;margin:3rem 0 1rem;letter-spacing:-.01em;scroll-margin-top:calc(var(--nav-h)+1rem)}
+h3{font-family:var(--font-head);font-size:1.15rem;font-weight:700;margin:1.75rem 0 .6rem;color:var(--accent3)}
+p{color:var(--text-muted);margin-bottom:1rem}
+strong{color:var(--text);font-weight:600}
+ul,ol{color:var(--text-muted);padding-left:1.5rem;margin-bottom:1rem}
+li{margin-bottom:.35rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin:1.5rem 0}
+.card h4{font-family:var(--font-head);font-weight:700;margin-bottom:.5rem;font-size:1rem}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;overflow-x:auto;margin:1rem 0;font-family:var(--font-mono);font-size:.85rem;line-height:1.6}
+code{font-family:var(--font-mono);font-size:.85rem;background:rgba(108,99,255,.15);padding:.1rem .35rem;border-radius:3px}
+pre code{background:none;padding:0}
+.code-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;margin-bottom:.3rem;font-family:var(--font-mono)}
+.good{color:#4ade80}.bad{color:#f87171}.comment{color:#4a5580}.kw{color:#c084fc}.str{color:#86efac}.num{color:#fbbf24}
+.info-box{background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.2);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.info-box .info-label{font-weight:700;color:var(--accent);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.warn-box{background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.25);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.warn-box .warn-label{font-weight:700;color:var(--accent4);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.green-box{background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.2);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.green-box .green-label{font-weight:700;color:var(--accent2);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.analogy{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin:1.5rem 0;position:relative}
+.analogy::before{content:'💡';position:absolute;right:1.5rem;top:1.5rem;font-size:2rem;opacity:.4}
+.analogy .analogy-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent4);margin-bottom:.5rem}
+/* RAG Pipeline Diagram */
+.rag-pipeline{margin:2rem 0}
+.pipeline-step{display:flex;gap:1rem;margin-bottom:.5rem;align-items:flex-start}
+.step-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;position:relative;z-index:1}
+.step-connector{width:48px;display:flex;justify-content:center;flex-shrink:0}
+.step-connector::before{content:'';width:2px;height:32px;background:var(--border);display:block}
+.step-body h4{font-family:var(--font-head);font-weight:700;font-size:.95rem;margin-bottom:.2rem}
+.step-body p{font-size:.85rem;margin:0}
+/* Chunk visualizer */
+.chunk-vis{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;overflow-x:auto}
+.chunk{border-radius:var(--radius-sm);padding:.75rem 1rem;margin:.5rem 0;font-size:.83rem;font-family:var(--font-mono);line-height:1.5;position:relative}
+.chunk-label{position:absolute;top:.4rem;right:.6rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+/* Vector DB */
+.vector-db{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0}
+.vec-row{display:flex;align-items:center;gap:1rem;padding:.5rem;border-radius:var(--radius-sm);margin:.3rem 0;font-size:.85rem}
+.vec-row:hover{background:rgba(108,99,255,.06)}
+.vec-numbers{font-family:var(--font-mono);font-size:.75rem;color:var(--text-dim);flex:1}
+/* Quiz */
+.quiz{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:2rem 0}
+.quiz h4{font-family:var(--font-head);font-weight:700;margin-bottom:1rem}
+.quiz-q{margin-bottom:1.25rem}
+.quiz-q p{color:var(--text);font-weight:500;margin-bottom:.6rem}
+.quiz-options{display:flex;flex-direction:column;gap:.4rem}
+.quiz-options label{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.65rem 1rem;cursor:pointer;font-size:.9rem;transition:.2s}
+.quiz-options label:hover{border-color:var(--accent)}
+.quiz-options input{accent-color:var(--accent)}
+.quiz-btn{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:.65rem 1.5rem;font-weight:600;cursor:pointer;font-size:.9rem;margin-top:.75rem}
+.quiz-result{margin-top:.75rem;font-weight:600;font-size:.9rem;display:none}
+.page-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;border-top:1px solid var(--border);gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#7c74ff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.85rem;color:var(--text-muted)}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:900px){.page-layout{grid-template-columns:1fr}.sidebar{display:none}.content{padding:2rem 1.5rem}}
+@media(max-width:768px){.nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);flex-direction:column;padding:1rem}.nav-links.open{display:flex}.hamburger{display:flex}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html">AI<span>Foundations</span></a>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="prompt-engineering.html">Prompting</a></li>
+    <li><a href="llm.html">LLMs</a></li>
+    <li><a href="rag.html" class="active">RAG</a></li>
+    <li><a href="agentic-ai.html">Agents</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+  </ul>
+</nav>
+<div class="progress-bar"><div class="progress-fill" style="width:57%"></div></div>
+
+<div class="page-layout">
+  <aside class="sidebar">
+    <h4>Contents</h4>
+    <ul class="toc">
+      <li><a href="#problem">The Problem RAG Solves</a></li>
+      <li><a href="#what-is-rag">What is RAG?</a></li>
+      <li><a href="#pipeline">The RAG Pipeline</a></li>
+      <li><a href="#chunking">Chunking Documents</a></li>
+      <li><a href="#embeddings">Embedding Documents</a></li>
+      <li><a href="#vector-db">Vector Databases</a></li>
+      <li><a href="#retrieval">Similarity Search</a></li>
+      <li><a href="#generation">Generation with Context</a></li>
+      <li><a href="#mistakes">Common Mistakes</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#project">Mini Project</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <div class="page-tag">Module 3 — RAG</div>
+    <h1>Give AI Your <span class="grad">Own Knowledge</span></h1>
+    <p style="font-size:1.05rem;max-width:600px">LLMs only know what they were trained on. RAG lets you give them access to your documents, databases, and knowledge — without retraining.</p>
+
+    <!-- ===== THE PROBLEM ===== -->
+    <h2 id="problem">The Problem RAG Solves</h2>
+
+    <div class="warn-box">
+      <div class="warn-label">😩 The Core Problem</div>
+      <p style="margin:0">LLMs have a <strong>knowledge cutoff</strong>. They don't know about events after their training date. They don't know about your private documents, your company's internal data, or your product specs. If you ask ChatGPT about your company's refund policy, it will hallucinate an answer.</p>
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">📚 Library Analogy</div>
+      <h3 style="margin-top:.25rem;color:var(--accent4)">The Librarian Without Books</h3>
+      <p>Imagine a brilliant librarian who read millions of books during their training — but then the library was sealed shut. Every question you ask, they answer from memory. Sometimes correct, sometimes outdated, sometimes just wrong.</p>
+      <p>RAG is like <strong>unlocking the library doors again</strong>. Now when you ask a question, the librarian first <em>fetches the relevant books</em>, reads the right pages, and then answers — with the actual text in front of them.</p>
+    </div>
+
+    <h3>Real Problems RAG Solves</h3>
+    <ul>
+      <li>"Why did our Q3 revenue drop?" → AI reads your quarterly reports</li>
+      <li>"What does our employee handbook say about vacation?" → AI reads your HR docs</li>
+      <li>"Summarize the key findings from this research paper" → AI reads the paper</li>
+      <li>"What's the latest news about this topic?" → AI retrieves recent articles</li>
+    </ul>
+
+    <!-- ===== WHAT IS RAG ===== -->
+    <h2 id="what-is-rag">What is RAG?</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      <strong>Retrieval-Augmented Generation (RAG)</strong> is a technique that combines information retrieval (fetching relevant documents) with text generation (LLM producing an answer). Instead of relying only on trained knowledge, the model is given relevant context at query time.
+    </div>
+
+    <p>RAG has two phases:</p>
+    <ul>
+      <li><strong>Indexing Phase (one-time setup):</strong> Documents are chunked, embedded, and stored in a vector database</li>
+      <li><strong>Retrieval Phase (at query time):</strong> User's question is embedded, similar document chunks are fetched, and the LLM is given the question + relevant chunks</li>
+    </ul>
+
+    <!-- ===== RAG PIPELINE ===== -->
+    <h2 id="pipeline">The RAG Pipeline — End to End</h2>
+
+    <div class="rag-pipeline">
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(108,99,255,.2);border:2px solid var(--accent)">👤</div>
+        <div class="step-body">
+          <h4>User asks a question</h4>
+          <p>"What is our company's return policy for electronics?"</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-connector"></div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(0,212,170,.2);border:2px solid var(--accent2)">🔢</div>
+        <div class="step-body">
+          <h4>Query is embedded</h4>
+          <p>The question is converted to a vector: [0.23, -0.45, 0.87, ...]</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-connector"></div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(255,209,102,.2);border:2px solid var(--accent4)">🔍</div>
+        <div class="step-body">
+          <h4>Similarity search in vector DB</h4>
+          <p>Top 3-5 most relevant document chunks are retrieved based on vector similarity</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-connector"></div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(255,107,107,.2);border:2px solid var(--accent3)">📄</div>
+        <div class="step-body">
+          <h4>Context is assembled</h4>
+          <p>Retrieved chunks are added to the prompt as context</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-connector"></div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(108,99,255,.2);border:2px solid var(--accent)">🧠</div>
+        <div class="step-body">
+          <h4>LLM generates answer</h4>
+          <p>The model reads the question + retrieved context and produces a grounded answer</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-connector"></div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(0,212,170,.2);border:2px solid var(--accent2)">✅</div>
+        <div class="step-body">
+          <h4>Answer returned to user</h4>
+          <p>"Electronics can be returned within 30 days with original packaging..."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CHUNKING ===== -->
+    <h2 id="chunking">Step 1: Chunking Documents</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      <strong>Chunking</strong> is splitting a large document into smaller, manageable pieces. You can't embed an entire book as one unit — you need pieces that are small enough to be precise but large enough to be meaningful.
+    </div>
+
+    <h3>Why Chunking Matters</h3>
+    <p>If someone asks "What's the return policy?", you don't want to retrieve a 50-page document. You want the specific 3 paragraphs that mention return policies. Chunks let you be surgical about what context you provide.</p>
+
+    <div class="chunk-vis">
+      <p style="font-size:.75rem;color:var(--text-dim);margin-bottom:.75rem;font-family:var(--font-mono)">// Original document → chunks</p>
+      <div class="chunk" style="background:rgba(108,99,255,.1);border:1px solid rgba(108,99,255,.25)">
+        <div class="chunk-label" style="color:var(--accent)">Chunk 1</div>
+        <span style="color:var(--text-muted)">Our return policy allows customers to return most items within 30 days of purchase. Items must be in original condition with tags attached...</span>
+      </div>
+      <div class="chunk" style="background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.25)">
+        <div class="chunk-label" style="color:var(--accent2)">Chunk 2</div>
+        <span style="color:var(--text-muted)">Electronics are subject to a special return policy. All electronics must be returned within 15 days and must include all original accessories...</span>
+      </div>
+      <div class="chunk" style="background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.25)">
+        <div class="chunk-label" style="color:var(--accent4)">Chunk 3</div>
+        <span style="color:var(--text-muted)">Non-returnable items include: opened software, gift cards, perishable goods, and items marked as final sale...</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--accent4)">
+      <h4>Chunking Strategies</h4>
+      <ul style="font-size:.9rem;margin-top:.5rem">
+        <li><strong>Fixed-size chunking:</strong> Split every N characters/tokens (simple, but can cut mid-sentence)</li>
+        <li><strong>Sentence chunking:</strong> Split at sentence boundaries (more natural)</li>
+        <li><strong>Paragraph chunking:</strong> Split at paragraph breaks (preserves context)</li>
+        <li><strong>Semantic chunking:</strong> Split when topics change (best quality, most complex)</li>
+      </ul>
+    </div>
+
+    <div class="code-label">Python — Basic Chunking</div>
+    <pre><span class="kw">def</span> chunk_text(text: str, chunk_size: int = <span class="num">500</span>, overlap: int = <span class="num">50</span>) -> list:
+    <span class="str">"""
+    Split text into overlapping chunks.
+    Overlap ensures context isn't lost at chunk boundaries.
+    """</span>
+    chunks = []
+    start = <span class="num">0</span>
+
+    <span class="kw">while</span> start < len(text):
+        end = start + chunk_size
+
+        <span class="comment"># Don't cut in the middle of a word</span>
+        <span class="kw">if</span> end < len(text):
+            <span class="comment"># Find the last space before the cut point</span>
+            last_space = text.rfind(<span class="str">' '</span>, start, end)
+            <span class="kw">if</span> last_space > start:
+                end = last_space
+
+        chunk = text[start:end].strip()
+        <span class="kw">if</span> chunk:
+            chunks.append({
+                <span class="str">'text'</span>: chunk,
+                <span class="str">'start'</span>: start,
+                <span class="str">'end'</span>: end
+            })
+
+        <span class="comment"># Move forward but keep 'overlap' characters for context</span>
+        start = end - overlap
+
+    <span class="kw">return</span> chunks
+
+<span class="comment"># Example usage</span>
+with open(<span class="str">'company_policy.txt'</span>, <span class="str">'r'</span>) as f:
+    text = f.read()
+
+chunks = chunk_text(text, chunk_size=<span class="num">500</span>, overlap=<span class="num">50</span>)
+<span class="kw">print</span>(f<span class="str">"Split into {len(chunks)} chunks"</span>)</pre>
+
+    <!-- ===== EMBEDDINGS ===== -->
+    <h2 id="embeddings">Step 2: Embedding Document Chunks</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      Each chunk is converted to an <strong>embedding</strong> — a vector of numbers that represents its meaning. This allows us to compare how similar a user's question is to any document chunk using math.
+    </div>
+
+    <div class="code-label">Python — Embedding Chunks</div>
+    <pre><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<span class="kw">import</span> json
+
+client = OpenAI()
+
+<span class="kw">def</span> embed_chunks(chunks: list) -> list:
+    <span class="str">"""Embed each chunk and store with its text."""</span>
+    embedded = []
+    texts = [c[<span class="str">'text'</span>] <span class="kw">for</span> c <span class="kw">in</span> chunks]
+
+    <span class="comment"># Batch embed for efficiency (up to 2048 per call)</span>
+    response = client.embeddings.create(
+        model=<span class="str">"text-embedding-3-small"</span>,
+        input=texts
+    )
+
+    <span class="kw">for</span> i, chunk <span class="kw">in</span> enumerate(chunks):
+        embedded.append({
+            <span class="str">'text'</span>: chunk[<span class="str">'text'</span>],
+            <span class="str">'embedding'</span>: response.data[i].embedding,
+            <span class="str">'start'</span>: chunk[<span class="str">'start'</span>],
+            <span class="str">'end'</span>: chunk[<span class="str">'end'</span>]
+        })
+
+    <span class="kw">return</span> embedded
+
+<span class="comment"># Save to disk for later use</span>
+embedded_chunks = embed_chunks(chunks)
+with open(<span class="str">'embeddings.json'</span>, <span class="str">'w'</span>) as f:
+    json.dump(embedded_chunks, f)
+
+<span class="kw">print</span>(f<span class="str">"Embedded {len(embedded_chunks)} chunks"</span>)</pre>
+
+    <!-- ===== VECTOR DB ===== -->
+    <h2 id="vector-db">Step 3: Vector Databases</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      A <strong>vector database</strong> is a specialized database designed to store and search embeddings efficiently. Unlike SQL databases that search by exact matches, vector databases search by <em>similarity</em> — "find me the 5 most similar vectors to this one."
+    </div>
+
+    <div class="vector-db">
+      <p style="font-size:.8rem;color:var(--text-dim);margin-bottom:1rem;font-family:var(--font-mono)">// What a vector database stores:</p>
+      <div class="vec-row">
+        <div style="font-size:1.1rem">📄</div>
+        <div style="color:var(--text);font-size:.85rem;min-width:200px">"Return policy for electronics..."</div>
+        <div class="vec-numbers">[0.23, -0.87, 0.45, 0.12, 0.67, ...]</div>
+      </div>
+      <div class="vec-row">
+        <div style="font-size:1.1rem">📄</div>
+        <div style="color:var(--text);font-size:.85rem;min-width:200px">"Gift card terms and conditions..."</div>
+        <div class="vec-numbers">[0.11, -0.32, 0.78, 0.54, 0.23, ...]</div>
+      </div>
+      <div class="vec-row">
+        <div style="font-size:1.1rem">📄</div>
+        <div style="color:var(--text);font-size:.85rem;min-width:200px">"Employee vacation policy..."</div>
+        <div class="vec-numbers">[-0.45, 0.23, 0.12, -0.89, 0.34, ...]</div>
+      </div>
+      <div class="vec-row" style="background:rgba(108,99,255,.1);border:1px solid rgba(108,99,255,.2);border-radius:6px">
+        <div style="font-size:1.1rem">🔍</div>
+        <div style="color:var(--accent);font-size:.85rem;min-width:200px">Query: "electronics return"</div>
+        <div class="vec-numbers" style="color:var(--accent)">[0.19, -0.91, 0.41, 0.09, 0.72, ...]</div>
+      </div>
+      <p style="font-size:.8rem;color:var(--accent2);margin-top:.75rem;font-family:var(--font-mono)">↑ Query vector is closest to row 1 → row 1 is retrieved!</p>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--accent2)">
+      <h4>Popular Vector Databases</h4>
+      <table style="width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.75rem">
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="text-align:left;padding:.5rem;color:var(--accent2)">Database</th>
+          <th style="text-align:left;padding:.5rem;color:var(--accent2)">Best for</th>
+          <th style="text-align:left;padding:.5rem;color:var(--accent2)">Notes</th>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:.5rem;color:var(--text)">ChromaDB</td>
+          <td style="padding:.5rem;color:var(--text-muted)">Beginners, local dev</td>
+          <td style="padding:.5rem;color:var(--text-muted)">Python-native, easy setup</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:.5rem;color:var(--text)">Pinecone</td>
+          <td style="padding:.5rem;color:var(--text-muted)">Production, managed</td>
+          <td style="padding:.5rem;color:var(--text-muted)">Fully managed, free tier</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:.5rem;color:var(--text)">Weaviate</td>
+          <td style="padding:.5rem;color:var(--text-muted)">Open-source, self-hosted</td>
+          <td style="padding:.5rem;color:var(--text-muted)">GraphQL API</td>
+        </tr>
+        <tr>
+          <td style="padding:.5rem;color:var(--text)">FAISS</td>
+          <td style="padding:.5rem;color:var(--text-muted)">High performance, in-memory</td>
+          <td style="padding:.5rem;color:var(--text-muted)">By Meta, no persistence</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- ===== RETRIEVAL ===== -->
+    <h2 id="retrieval">Step 4: Similarity Search</h2>
+
+    <div class="code-label">Python — RAG Retrieval with ChromaDB</div>
+    <pre><span class="kw">import</span> chromadb
+<span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+openai_client = OpenAI()
+chroma_client = chromadb.Client()
+
+<span class="comment"># Create a collection (like a table in a database)</span>
+collection = chroma_client.create_collection(name=<span class="str">"company_docs"</span>)
+
+<span class="comment"># Index documents (run once)</span>
+<span class="kw">def</span> index_document(text: str, doc_id: str):
+    chunks = chunk_text(text)
+    <span class="kw">for</span> i, chunk <span class="kw">in</span> enumerate(chunks):
+        embedding = get_embedding(chunk[<span class="str">'text'</span>])
+        collection.add(
+            ids=[f<span class="str">"{doc_id}_chunk_{i}"</span>],
+            embeddings=[embedding],
+            documents=[chunk[<span class="str">'text'</span>]]
+        )
+
+<span class="comment"># Search at query time</span>
+<span class="kw">def</span> retrieve(query: str, n_results: int = <span class="num">3</span>) -> list:
+    query_embedding = get_embedding(query)
+    results = collection.query(
+        query_embeddings=[query_embedding],
+        n_results=n_results
+    )
+    <span class="kw">return</span> results[<span class="str">'documents'</span>][<span class="num">0</span>]  <span class="comment"># List of relevant text chunks</span>
+
+<span class="comment"># Test it</span>
+chunks = retrieve(<span class="str">"What is the return policy for electronics?"</span>)
+<span class="kw">for</span> i, chunk <span class="kw">in</span> enumerate(chunks):
+    <span class="kw">print</span>(f<span class="str">"\nChunk {i+1}:\n{chunk}"</span>)</pre>
+
+    <!-- ===== GENERATION ===== -->
+    <h2 id="generation">Step 5: Generation with Retrieved Context</h2>
+
+    <div class="code-label">Python — Full RAG Chain</div>
+    <pre><span class="kw">import</span> anthropic
+
+claude = anthropic.Anthropic()
+
+<span class="kw">def</span> rag_answer(question: str) -> str:
+    <span class="str">"""
+    Complete RAG pipeline:
+    1. Retrieve relevant chunks
+    2. Build a context-augmented prompt
+    3. Generate an answer grounded in retrieved docs
+    """</span>
+    <span class="comment"># Step 1: Retrieve relevant context</span>
+    relevant_chunks = retrieve(question, n_results=<span class="num">3</span>)
+    context = <span class="str">"\n\n---\n\n"</span>.join(relevant_chunks)
+
+    <span class="comment"># Step 2: Build the augmented prompt</span>
+    prompt = f<span class="str">"""You are a helpful assistant. Answer the question using ONLY
+the provided context. If the answer isn't in the context, say so.
+
+Context:
+{context}
+
+Question: {question}
+
+Answer based only on the context above:"""</span>
+
+    <span class="comment"># Step 3: Generate with Claude</span>
+    response = claude.messages.create(
+        model=<span class="str">"claude-opus-4-6"</span>,
+        max_tokens=<span class="num">512</span>,
+        messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: prompt}]
+    )
+    <span class="kw">return</span> response.content[<span class="num">0</span>].text
+
+<span class="comment"># Usage</span>
+answer = rag_answer(<span class="str">"Can I return electronics after 20 days?"</span>)
+<span class="kw">print</span>(answer)</pre>
+
+    <!-- ===== COMMON MISTAKES ===== -->
+    <h2 id="mistakes">⚠️ Common RAG Mistakes</h2>
+
+    <div class="card" style="border-left:3px solid var(--accent3)">
+      <h4>Mistake 1: Chunks Too Large or Too Small</h4>
+      <ul style="font-size:.9rem;margin-top:.5rem">
+        <li>Too small (50 tokens) → loses context, fragments information</li>
+        <li>Too large (2000 tokens) → retrieves too much irrelevant text</li>
+        <li><strong>Sweet spot: 200-500 tokens with 10-20% overlap</strong></li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--accent3)">
+      <h4>Mistake 2: Not Adding Source Citations</h4>
+      <p style="font-size:.9rem">Always tell the LLM to cite which chunk it used. Users need to verify AI answers — especially for legal or medical documents.</p>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--accent3)">
+      <h4>Mistake 3: Not Preprocessing Documents</h4>
+      <p style="font-size:.9rem">PDFs have headers, footers, page numbers, and formatting noise. Always clean text before chunking. Remove repeated boilerplate and extract meaningful content only.</p>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--accent3)">
+      <h4>Mistake 4: Trusting RAG Blindly</h4>
+      <p style="font-size:.9rem">RAG reduces hallucination but doesn't eliminate it. LLMs can still misinterpret retrieved context. Always validate critical outputs, especially in production systems.</p>
+    </div>
+
+    <!-- ===== QUIZ ===== -->
+    <h2 id="quiz">🧠 Quiz</h2>
+    <div class="quiz">
+      <h4>Test Your RAG Knowledge</h4>
+      <div class="quiz-q">
+        <p>1. What is "chunking" in a RAG pipeline?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q1" value="a"/> Deleting irrelevant documents</label>
+          <label><input type="radio" name="q1" value="b"/> Splitting documents into smaller, meaningful pieces</label>
+          <label><input type="radio" name="q1" value="c"/> Converting text to numbers</label>
+          <label><input type="radio" name="q1" value="d"/> Summarizing documents</label>
+        </div>
+      </div>
+      <div class="quiz-q">
+        <p>2. What does a vector database search for?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q2" value="a"/> Exact keyword matches</label>
+          <label><input type="radio" name="q2" value="b"/> The most recently added document</label>
+          <label><input type="radio" name="q2" value="c"/> Vectors (embeddings) that are most similar to the query vector</label>
+          <label><input type="radio" name="q2" value="d"/> The longest document</label>
+        </div>
+      </div>
+      <div class="quiz-q">
+        <p>3. Why do we add "overlap" when chunking?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q3" value="a"/> To make chunks larger</label>
+          <label><input type="radio" name="q3" value="b"/> To avoid losing context at chunk boundaries</label>
+          <label><input type="radio" name="q3" value="c"/> To reduce storage costs</label>
+          <label><input type="radio" name="q3" value="d"/> To improve token count accuracy</label>
+        </div>
+      </div>
+      <button class="quiz-btn" onclick="gradeQuiz()">Check Answers</button>
+      <div class="quiz-result" id="quiz-result"></div>
+    </div>
+
+    <!-- ===== MINI PROJECT ===== -->
+    <h2 id="project">🛠️ Mini Project: PDF Chat Assistant</h2>
+    <div class="card" style="border-color:rgba(255,107,107,.4)">
+      <h4>Goal: Chat with any PDF document</h4>
+      <p>Build a CLI tool that lets you load a PDF and ask questions about it in natural language.</p>
+
+      <h4 style="margin-top:1.5rem">Folder Structure</h4>
+      <pre style="font-size:.82rem">pdf_chat/
+├── main.py          # Main chat loop
+├── pdf_loader.py    # PDF text extraction
+├── chunker.py       # Text chunking logic
+├── embedder.py      # OpenAI embedding calls
+├── retriever.py     # ChromaDB search
+├── generator.py     # Claude answer generation
+└── requirements.txt</pre>
+
+      <h4 style="margin-top:1.25rem">requirements.txt</h4>
+      <pre style="font-size:.82rem">anthropic
+openai
+chromadb
+pypdf2
+python-dotenv</pre>
+
+      <div class="code-label">main.py — The Full App</div>
+      <pre><span class="kw">import</span> PyPDF2
+<span class="kw">import</span> chromadb
+<span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<span class="kw">import</span> anthropic
+
+openai_client = OpenAI()
+claude = anthropic.Anthropic()
+chroma = chromadb.Client()
+
+<span class="kw">def</span> load_pdf(path: str) -> str:
+    <span class="str">"""Extract text from a PDF file."""</span>
+    text = <span class="str">""</span>
+    with open(path, <span class="str">'rb'</span>) as f:
+        reader = PyPDF2.PdfReader(f)
+        <span class="kw">for</span> page <span class="kw">in</span> reader.pages:
+            text += page.extract_text() + <span class="str">"\n\n"</span>
+    <span class="kw">return</span> text
+
+<span class="kw">def</span> setup_rag(pdf_path: str):
+    <span class="str">"""Load, chunk, embed, and index a PDF."""</span>
+    <span class="kw">print</span>(f<span class="str">"📄 Loading {pdf_path}..."</span>)
+    text = load_pdf(pdf_path)
+
+    <span class="kw">print</span>(<span class="str">"✂️  Chunking..."</span>)
+    chunks = chunk_text(text, chunk_size=<span class="num">400</span>, overlap=<span class="num">40</span>)
+
+    collection = chroma.get_or_create_collection(<span class="str">"pdf_docs"</span>)
+
+    <span class="kw">print</span>(f<span class="str">"🔢 Embedding {len(chunks)} chunks..."</span>)
+    texts = [c[<span class="str">'text'</span>] <span class="kw">for</span> c <span class="kw">in</span> chunks]
+    response = openai_client.embeddings.create(
+        model=<span class="str">"text-embedding-3-small"</span>, input=texts
+    )
+    embeddings = [r.embedding <span class="kw">for</span> r <span class="kw">in</span> response.data]
+
+    collection.add(
+        ids=[str(i) <span class="kw">for</span> i <span class="kw">in</span> range(len(chunks))],
+        embeddings=embeddings,
+        documents=texts
+    )
+    <span class="kw">print</span>(<span class="str">"✅ Ready! Ask questions about your PDF.\n"</span>)
+    <span class="kw">return</span> collection
+
+<span class="comment"># Run it</span>
+collection = setup_rag(<span class="str">"my_document.pdf"</span>)
+<span class="comment"># Then run your chat loop...</span></pre>
+
+      <h4 style="margin-top:1.5rem">Challenges:</h4>
+      <ul style="color:var(--text-muted);font-size:.9rem;margin-top:.5rem">
+        <li>🟢 Build the basic PDF Q&amp;A system above</li>
+        <li>🟡 Add page number tracking so answers cite the source page</li>
+        <li>🔴 Add support for multiple PDFs and querying across all of them</li>
+        <li>⭐ Build a simple Gradio web UI so anyone can upload and chat with PDFs</li>
+      </ul>
+    </div>
+
+    <div class="page-nav">
+      <a class="btn btn-outline" href="llm.html">← LLMs</a>
+      <span style="color:var(--text-dim);font-size:.85rem">Page 4 of 7</span>
+      <a class="btn btn-primary" href="agentic-ai.html">Next: Agentic AI →</a>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p>AI Foundations &nbsp;·&nbsp; <a href="index.html">Home</a> · <a href="glossary.html">Glossary</a> · <a href="projects.html">Projects</a></p>
+</footer>
+<script>
+function gradeQuiz(){
+  const answers={q1:'b',q2:'c',q3:'b'};
+  let score=0,total=3;
+  for(const[q,correct] of Object.entries(answers)){
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    if(sel&&sel.value===correct)score++;
+  }
+  const r=document.getElementById('quiz-result');
+  r.style.display='block';
+  r.style.color=score===total?'#4ade80':score>=2?'#fbbf24':'#f87171';
+  r.textContent=`${score}/${total} correct! ${score===total?'Perfect! 🎉':'Review the pipeline sections above.'}`;
+}
+const headings=document.querySelectorAll('h2[id]');
+const tocLinks=document.querySelectorAll('.toc a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  headings.forEach(h=>{if(h.getBoundingClientRect().top<120)current=h.id});
+  tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});
+});
+</script>
+</body>
+</html>

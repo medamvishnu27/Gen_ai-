@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Glossary — AI Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0f1117;--bg2:#181c27;--card:#1a1f31;--border:#2a3050;--accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--accent4:#ffd166;--text:#e8eaf6;--text-muted:#8892b0;--text-dim:#3a4260;--code-bg:#0d1117;--nav-h:64px;--radius:12px;--radius-sm:6px;--font-head:'Sora','Segoe UI',sans-serif;--font-body:'Inter','Segoe UI',sans-serif;--font-mono:'JetBrains Mono','Fira Code',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 2rem;gap:1.5rem}
+.nav-brand{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--accent);text-decoration:none;margin-right:auto}
+.nav-brand span{color:var(--accent2)}
+.nav-links{display:flex;gap:.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:500;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--border)}
+.nav-links a.active{color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;border:none;background:none}
+.hamburger span{width:22px;height:2px;background:var(--text-muted);border-radius:2px}
+.progress-bar{height:3px;background:var(--border)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+/* Hero */
+.page-hero{padding:4rem 2rem 1rem;max-width:900px;margin:0 auto}
+.page-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:rgba(108,99,255,.1);padding:.3rem .75rem;border-radius:20px;margin-bottom:1rem}
+h1{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;margin-bottom:1rem;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+p{color:var(--text-muted);margin-bottom:1rem}
+/* Search */
+.search-bar{max-width:900px;margin:0 auto;padding:1rem 2rem 2rem}
+.search-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.85rem 1.25rem;color:var(--text);font-family:var(--font-body);font-size:1rem;outline:none;transition:.2s}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,99,255,.15)}
+.search-input::placeholder{color:var(--text-dim)}
+/* Alpha nav */
+.alpha-nav{display:flex;flex-wrap:wrap;gap:.25rem;max-width:900px;margin:0 auto;padding:0 2rem 1.5rem}
+.alpha-btn{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.3rem .7rem;font-size:.82rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:.2s;text-decoration:none}
+.alpha-btn:hover{border-color:var(--accent);color:var(--accent)}
+/* Main glossary layout */
+.glossary-layout{display:grid;grid-template-columns:200px 1fr;max-width:900px;margin:0 auto;gap:2rem;padding:0 2rem 4rem}
+.sticky-alpha{position:sticky;top:calc(var(--nav-h)+1rem);align-self:start;height:fit-content}
+.alpha-list{list-style:none;display:flex;flex-direction:column;gap:.15rem}
+.alpha-list a{display:block;color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:600;padding:.3rem .6rem;border-radius:var(--radius-sm);border-left:2px solid transparent;transition:.2s}
+.alpha-list a:hover{color:var(--accent);border-left-color:var(--accent)}
+.alpha-list a.has-terms{color:var(--text)}
+/* Term groups */
+.term-group{margin-bottom:3rem;scroll-margin-top:calc(var(--nav-h)+1rem)}
+.group-letter{font-family:var(--font-head);font-size:3rem;font-weight:800;color:var(--text-dim);line-height:1;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+/* Term cards */
+.term-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;transition:.2s;scroll-margin-top:calc(var(--nav-h)+1rem)}
+.term-card:hover{border-color:rgba(108,99,255,.3)}
+.term-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.term-name{font-family:var(--font-head);font-size:1.15rem;font-weight:800;color:var(--text)}
+.term-category{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .6rem;border-radius:20px;white-space:nowrap;margin-top:.15rem}
+.cat-prompt{background:rgba(108,99,255,.15);color:var(--accent)}
+.cat-llm{background:rgba(0,212,170,.15);color:var(--accent2)}
+.cat-rag{background:rgba(255,107,107,.15);color:var(--accent3)}
+.cat-agent{background:rgba(255,209,102,.15);color:var(--accent4)}
+.cat-general{background:rgba(255,255,255,.07);color:var(--text-muted)}
+.term-definition{color:var(--text-muted);font-size:.92rem;margin-bottom:.75rem}
+.term-definition strong{color:var(--text)}
+.term-analogy{background:var(--bg2);border-radius:var(--radius-sm);padding:.75rem 1rem;font-size:.85rem;color:var(--text-muted);display:flex;gap:.6rem}
+.term-analogy .analogy-icon{flex-shrink:0}
+.term-example{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem;font-family:var(--font-mono);font-size:.8rem;color:var(--accent2);margin-top:.6rem}
+.related-terms{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.related-pill{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:.2rem .65rem;font-size:.75rem;color:var(--text-muted);text-decoration:none;transition:.2s}
+.related-pill:hover{border-color:var(--accent);color:var(--accent)}
+/* Stats banner */
+.stats-banner{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 2rem}
+.stats-inner{max-width:900px;margin:0 auto;display:flex;gap:2rem;flex-wrap:wrap;align-items:center}
+.stats-inner span{font-size:.85rem;color:var(--text-muted)}
+.stats-inner strong{color:var(--text)}
+/* page nav */
+.page-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem;border-top:1px solid var(--border);max-width:900px;margin:0 auto;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#7c74ff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.85rem;color:var(--text-muted)}
+footer a{color:var(--accent);text-decoration:none}
+.hidden{display:none!important}
+@media(max-width:768px){.glossary-layout{grid-template-columns:1fr}.sticky-alpha{display:none}.nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);flex-direction:column;padding:1rem}.nav-links.open{display:flex}.hamburger{display:flex}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html">AI<span>Foundations</span></a>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="prompt-engineering.html">Prompting</a></li>
+    <li><a href="llm.html">LLMs</a></li>
+    <li><a href="rag.html">RAG</a></li>
+    <li><a href="agentic-ai.html">Agents</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="glossary.html" class="active">Glossary</a></li>
+  </ul>
+</nav>
+<div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+
+<div class="page-hero">
+  <div class="page-tag">Reference — Glossary</div>
+  <h1>AI <span class="grad">Dictionary</span></h1>
+  <p>Plain-English definitions for every AI term you'll encounter. Bookmark this page — return whenever something's unclear.</p>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <input class="search-input" type="text" id="glossarySearch" placeholder="🔍 Search terms… (e.g., embedding, RAG, temperature)" oninput="filterTerms(this.value)" autocomplete="off"/>
+</div>
+
+<div class="stats-banner">
+  <div class="stats-inner">
+    <span><strong id="termCount">40</strong> terms defined</span>
+    <span>Categories: <strong style="color:var(--accent)">Prompting</strong> · <strong style="color:var(--accent2)">LLM</strong> · <strong style="color:var(--accent3)">RAG</strong> · <strong style="color:var(--accent4)">Agent</strong> · <strong style="color:var(--text-muted)">General</strong></span>
+  </div>
+</div>
+
+<!-- ALPHA NAV -->
+<div class="alpha-nav" id="alphaNav">
+  <!-- Generated by JS -->
+</div>
+
+<div class="glossary-layout">
+  <!-- SIDEBAR ALPHA INDEX -->
+  <aside class="sticky-alpha">
+    <ul class="alpha-list" id="alphaList"></ul>
+  </aside>
+
+  <!-- GLOSSARY TERMS -->
+  <div id="glossaryContent">
+    <!-- ===== A ===== -->
+    <div class="term-group" id="group-A">
+      <div class="group-letter">A</div>
+
+      <div class="term-card" data-term="agent">
+        <div class="term-header">
+          <span class="term-name">Agent</span>
+          <span class="term-category cat-agent">Agent</span>
+        </div>
+        <p class="term-definition">An <strong>AI agent</strong> is an LLM that can autonomously perceive its environment, plan steps, use tools, and take actions to accomplish a goal — without requiring a human to guide every step.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like a new hire who is given a goal ("increase sales by 10%") and figures out on their own what meetings to take, what tools to use, and what emails to send.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-tool-use">Tool Use</a> <a class="related-pill" href="#term-react">ReAct</a> <a class="related-pill" href="#term-memory">Memory</a></div>
+      </div>
+
+      <div class="term-card" data-term="attention">
+        <div class="term-header">
+          <span class="term-name">Attention Mechanism</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">The core innovation in Transformer models. <strong>Attention</strong> lets each token in a sequence "attend to" (look at) every other token to understand context and relationships. Introduced in the 2017 paper "Attention Is All You Need."</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> When reading "The trophy didn't fit in the suitcase because it was too big" — attention figures out that "it" refers to "trophy," not "suitcase."</div>
+      </div>
+    </div>
+
+    <!-- ===== C ===== -->
+    <div class="term-group" id="group-C">
+      <div class="group-letter">C</div>
+
+      <div class="term-card" data-term="chain-of-thought">
+        <div class="term-header">
+          <span class="term-name">Chain-of-Thought (CoT)</span>
+          <span class="term-category cat-prompt">Prompting</span>
+        </div>
+        <p class="term-definition">A prompting technique where you ask the model to <strong>"think step by step"</strong> before giving a final answer. This dramatically improves accuracy on reasoning, math, and multi-step logic tasks.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like asking a student to "show their work" on a math exam — the intermediate steps catch mistakes and lead to more accurate answers.</div>
+        <div class="term-example">Trigger phrase: "Think step by step before answering."</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-prompt">Prompt</a> <a class="related-pill" href="#term-few-shot">Few-Shot</a></div>
+      </div>
+
+      <div class="term-card" data-term="chunking">
+        <div class="term-header">
+          <span class="term-name">Chunking</span>
+          <span class="term-category cat-rag">RAG</span>
+        </div>
+        <p class="term-definition">The process of <strong>splitting large documents into smaller pieces</strong> (chunks) for embedding and storage in a vector database. Typical chunk size is 200–500 tokens with 10–20% overlap between adjacent chunks.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like cutting a book into individual pages. You can then find just the right page instead of flipping through the whole book.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-embedding">Embedding</a> <a class="related-pill" href="#term-vector-database">Vector Database</a></div>
+      </div>
+
+      <div class="term-card" data-term="context-window">
+        <div class="term-header">
+          <span class="term-name">Context Window</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">The <strong>maximum number of tokens</strong> an LLM can process in a single call — its working memory. Everything (system prompt + conversation + tools) must fit inside the context window. Claude 3 supports up to 200,000 tokens.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like a whiteboard: you can only write so much. When full, you have to erase old content to write new things — the model "forgets" what was erased.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-token">Token</a> <a class="related-pill" href="#term-rag">RAG</a></div>
+      </div>
+
+      <div class="term-card" data-term="cosine-similarity">
+        <div class="term-header">
+          <span class="term-name">Cosine Similarity</span>
+          <span class="term-category cat-rag">RAG</span>
+        </div>
+        <p class="term-definition">A mathematical measure of how similar two vectors (embeddings) are. Returns a value between -1 and 1. <strong>1.0 = identical meaning</strong>, 0 = unrelated, -1 = opposite meaning. Used in vector databases to find relevant documents.</p>
+        <div class="term-example">cosine_similarity("dog", "puppy") ≈ 0.95 | cosine_similarity("dog", "bank") ≈ 0.08</div>
+      </div>
+    </div>
+
+    <!-- ===== E ===== -->
+    <div class="term-group" id="group-E">
+      <div class="group-letter">E</div>
+
+      <div class="term-card" data-term="embedding">
+        <div class="term-header">
+          <span class="term-name">Embedding</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">A <strong>list of numbers (vector)</strong> that represents the meaning of a word, sentence, or document. Words with similar meanings have similar embeddings — their vectors are "close" in high-dimensional space.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like GPS coordinates — but instead of 2D location, embeddings place meaning in 1,536-dimensional space. "King" and "Queen" are GPS neighbors; "King" and "Database" are far apart.</div>
+        <div class="term-example">embedding("king") - embedding("man") + embedding("woman") ≈ embedding("queen")</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-vector-database">Vector DB</a> <a class="related-pill" href="#term-cosine-similarity">Cosine Similarity</a></div>
+      </div>
+    </div>
+
+    <!-- ===== F ===== -->
+    <div class="term-group" id="group-F">
+      <div class="group-letter">F</div>
+
+      <div class="term-card" data-term="few-shot">
+        <div class="term-header">
+          <span class="term-name">Few-Shot Prompting</span>
+          <span class="term-category cat-prompt">Prompting</span>
+        </div>
+        <p class="term-definition">Providing <strong>multiple examples (3-10)</strong> of input→output pairs in your prompt before the real task. The model learns the desired pattern from your examples.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like showing a new employee 5 examples of how you want reports formatted before asking them to write their own.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-zero-shot">Zero-Shot</a> <a class="related-pill" href="#term-one-shot">One-Shot</a></div>
+      </div>
+
+      <div class="term-card" data-term="fine-tuning">
+        <div class="term-header">
+          <span class="term-name">Fine-Tuning</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">Additional training of a pre-trained model on a <strong>smaller, specialized dataset</strong> to adapt it for a specific domain, task, or style — without starting from scratch.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like a doctor's residency: after 8 years of general medical school (pretraining), they specialize in cardiology (fine-tuning). They still know general medicine, but now they're an expert in their specialty.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-llm">LLM</a> <a class="related-pill" href="#term-rag">RAG</a></div>
+      </div>
+
+      <div class="term-card" data-term="function-calling">
+        <div class="term-header">
+          <span class="term-name">Function Calling (Tool Use)</span>
+          <span class="term-category cat-agent">Agent</span>
+        </div>
+        <p class="term-definition">A feature that allows LLMs to <strong>call external functions/tools</strong> by outputting structured JSON. The developer defines available tools; the model decides when and how to call them.</p>
+        <div class="term-example">// Model outputs: {"name": "get_weather", "arguments": {"city": "Tokyo"}}</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-agent">Agent</a> <a class="related-pill" href="#term-react">ReAct</a></div>
+      </div>
+    </div>
+
+    <!-- ===== G ===== -->
+    <div class="term-group" id="group-G">
+      <div class="group-letter">G</div>
+
+      <div class="term-card" data-term="generative-ai">
+        <div class="term-header">
+          <span class="term-name">Generative AI</span>
+          <span class="term-category cat-general">General</span>
+        </div>
+        <p class="term-definition">AI models that can <strong>create new content</strong> — text, images, audio, video, or code — rather than just classify or predict. LLMs like ChatGPT and Claude are generative AI models for text.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> The difference between a music critic (understands music) and a composer (creates music). Generative AI composes.</div>
+      </div>
+
+      <div class="term-card" data-term="grounding">
+        <div class="term-header">
+          <span class="term-name">Grounding</span>
+          <span class="term-category cat-rag">RAG</span>
+        </div>
+        <p class="term-definition">The practice of <strong>anchoring AI responses to specific, verifiable sources</strong> rather than model memory. RAG achieves grounding by providing retrieved documents as context. Reduces hallucination.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> A journalist citing their sources vs. making things up. Grounded AI shows its receipts.</div>
+      </div>
+    </div>
+
+    <!-- ===== H ===== -->
+    <div class="term-group" id="group-H">
+      <div class="group-letter">H</div>
+      <div class="term-card" data-term="hallucination">
+        <div class="term-header">
+          <span class="term-name">Hallucination</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">When an LLM generates <strong>confident-sounding but factually incorrect information</strong>. The model "makes up" facts, citations, names, or dates that don't exist — because it's optimizing for plausible text, not truth.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like a student who doesn't know the answer on an exam but writes something that sounds plausible rather than leaving it blank. Confident, wrong.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-grounding">Grounding</a> <a class="related-pill" href="#term-rag">RAG</a></div>
+      </div>
+    </div>
+
+    <!-- ===== I ===== -->
+    <div class="term-group" id="group-I">
+      <div class="group-letter">I</div>
+      <div class="term-card" data-term="inference">
+        <div class="term-header">
+          <span class="term-name">Inference</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">The process of <strong>running a trained model</strong> to generate output. During inference, no learning happens — the model's parameters are fixed. It simply predicts the next token, one at a time, until done.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Training is like studying for a test. Inference is like actually taking the test — no new learning, just applying what's already in memory.</div>
+      </div>
+    </div>
+
+    <!-- ===== K ===== -->
+    <div class="term-group" id="group-K">
+      <div class="group-letter">K</div>
+      <div class="term-card" data-term="knowledge-cutoff">
+        <div class="term-header">
+          <span class="term-name">Knowledge Cutoff</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">The <strong>date after which an LLM has no training data</strong>. Events, papers, or developments after this date are unknown to the model — it will either say it doesn't know, or worse, hallucinate an answer.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like someone who went into a bunker in 2023 with no internet. They're very smart and knowledgeable — but they have no idea what happened after they went in.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-rag">RAG</a> <a class="related-pill" href="#term-grounding">Grounding</a></div>
+      </div>
+    </div>
+
+    <!-- ===== L ===== -->
+    <div class="term-group" id="group-L">
+      <div class="group-letter">L</div>
+      <div class="term-card" data-term="llm">
+        <div class="term-header">
+          <span class="term-name">LLM (Large Language Model)</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">A deep learning model with <strong>billions of parameters</strong>, trained on massive text corpora to predict the next token. Modern LLMs can write code, reason, translate, summarize, and hold conversations.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like a person who has read every book, article, forum post, and website ever written — and learned to predict what comes next in any piece of text.</div>
+        <div class="term-example">Examples: GPT-4, Claude 3, Gemini 1.5, Llama 3, Mistral</div>
+      </div>
+    </div>
+
+    <!-- ===== M ===== -->
+    <div class="term-group" id="group-M">
+      <div class="group-letter">M</div>
+      <div class="term-card" data-term="memory">
+        <div class="term-header">
+          <span class="term-name">Memory (Agent)</span>
+          <span class="term-category cat-agent">Agent</span>
+        </div>
+        <p class="term-definition">How an AI agent <strong>stores and retrieves information</strong> across interactions. Four types: in-context (current conversation), external (files/databases), in-weights (trained knowledge), and in-cache (KV cache for speed).</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> In-context = RAM (fast, temporary). External = hard drive (slow, permanent). In-weights = long-term memory baked in from childhood.</div>
+      </div>
+
+      <div class="term-card" data-term="multi-agent">
+        <div class="term-header">
+          <span class="term-name">Multi-Agent System</span>
+          <span class="term-category cat-agent">Agent</span>
+        </div>
+        <p class="term-definition">An architecture where <strong>multiple specialized AI agents collaborate</strong> on a complex task. One orchestrator agent delegates to specialist agents (researcher, writer, reviewer) for parallel or sequential execution.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like a company with departments — one manager, multiple specialists. The manager doesn't do everything; it delegates to the right expert.</div>
+      </div>
+    </div>
+
+    <!-- ===== O ===== -->
+    <div class="term-group" id="group-O">
+      <div class="group-letter">O</div>
+      <div class="term-card" data-term="one-shot">
+        <div class="term-header">
+          <span class="term-name">One-Shot Prompting</span>
+          <span class="term-category cat-prompt">Prompting</span>
+        </div>
+        <p class="term-definition">Providing <strong>exactly one example</strong> in the prompt before the real task. The single example demonstrates the desired format or style without over-constraining the model.</p>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-zero-shot">Zero-Shot</a> <a class="related-pill" href="#term-few-shot">Few-Shot</a></div>
+      </div>
+    </div>
+
+    <!-- ===== P ===== -->
+    <div class="term-group" id="group-P">
+      <div class="group-letter">P</div>
+
+      <div class="term-card" data-term="parameters">
+        <div class="term-header">
+          <span class="term-name">Parameters</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">The <strong>numerical weights inside a neural network</strong> that are learned during training. GPT-4 has an estimated 1.8 trillion parameters. More parameters generally means more capability — but also more compute cost.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like the settings on a mixing board in a recording studio — billions of tiny knobs, each adjusted during training to make the output sound right.</div>
+      </div>
+
+      <div class="term-card" data-term="prompt">
+        <div class="term-header">
+          <span class="term-name">Prompt</span>
+          <span class="term-category cat-prompt">Prompting</span>
+        </div>
+        <p class="term-definition">Any <strong>input text you send to a language model</strong>. Can include instructions, context, examples, role assignments, and formatting requirements. The quality of output depends heavily on prompt quality.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like ordering at a restaurant. "Food please" gets you something random. "A medium-rare ribeye with truffle fries and a Caesar salad" gets you exactly what you want.</div>
+      </div>
+
+      <div class="term-card" data-term="prompt-engineering">
+        <div class="term-header">
+          <span class="term-name">Prompt Engineering</span>
+          <span class="term-category cat-prompt">Prompting</span>
+        </div>
+        <p class="term-definition">The practice of <strong>designing and optimizing prompts</strong> to get reliable, high-quality output from LLMs. Includes techniques like role prompting, chain-of-thought, few-shot examples, and structured output.</p>
+      </div>
+    </div>
+
+    <!-- ===== R ===== -->
+    <div class="term-group" id="group-R">
+      <div class="group-letter">R</div>
+
+      <div class="term-card" data-term="rag">
+        <div class="term-header">
+          <span class="term-name">RAG (Retrieval-Augmented Generation)</span>
+          <span class="term-category cat-rag">RAG</span>
+        </div>
+        <p class="term-definition">A technique that <strong>combines information retrieval with text generation</strong>. Instead of relying only on trained knowledge, the model is given relevant document chunks (retrieved at query time) as additional context.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like letting a student look up the textbook during an exam, instead of relying only on memory. The answers are grounded in real sources.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-embedding">Embedding</a> <a class="related-pill" href="#term-vector-database">Vector DB</a> <a class="related-pill" href="#term-chunking">Chunking</a></div>
+      </div>
+
+      <div class="term-card" data-term="react">
+        <div class="term-header">
+          <span class="term-name">ReAct (Reasoning + Acting)</span>
+          <span class="term-category cat-agent">Agent</span>
+        </div>
+        <p class="term-definition">A popular agent pattern where the model alternates between <strong>Thought</strong> (reasoning about what to do) and <strong>Action</strong> (calling a tool), observing the result before thinking again. Each cycle moves toward the goal.</p>
+        <div class="term-example">THOUGHT: I need to search for X
+ACTION: search_web("X")
+OBSERVATION: [results]
+THOUGHT: Now I have enough to answer...</div>
+      </div>
+
+      <div class="term-card" data-term="retriever">
+        <div class="term-header">
+          <span class="term-name">Retriever</span>
+          <span class="term-category cat-rag">RAG</span>
+        </div>
+        <p class="term-definition">The component in a RAG system that <strong>fetches relevant documents</strong> given a query. Retrieval can be dense (using embeddings + cosine similarity) or sparse (using keyword search like BM25), or hybrid.</p>
+      </div>
+
+      <div class="term-card" data-term="role-prompting">
+        <div class="term-header">
+          <span class="term-name">Role Prompting</span>
+          <span class="term-category cat-prompt">Prompting</span>
+        </div>
+        <p class="term-definition">Assigning the AI a specific <strong>persona or professional role</strong> at the start of a prompt. This shapes tone, vocabulary, and reasoning. "You are a senior Python developer..." or "You are a friendly customer support agent..."</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like telling an actor what character to play before a scene. The same actor (model) behaves completely differently as a detective vs. a kindergarten teacher.</div>
+      </div>
+    </div>
+
+    <!-- ===== S ===== -->
+    <div class="term-group" id="group-S">
+      <div class="group-letter">S</div>
+
+      <div class="term-card" data-term="system-prompt">
+        <div class="term-header">
+          <span class="term-name">System Prompt</span>
+          <span class="term-category cat-prompt">Prompting</span>
+        </div>
+        <p class="term-definition">Instructions given to an LLM <strong>before the conversation begins</strong> — setting its persona, rules, and behavior for the entire session. Users generally don't see it; it runs silently in the background.</p>
+        <div class="term-example">{"role": "system", "content": "You are a helpful Python tutor..."}</div>
+      </div>
+    </div>
+
+    <!-- ===== T ===== -->
+    <div class="term-group" id="group-T">
+      <div class="group-letter">T</div>
+
+      <div class="term-card" data-term="temperature">
+        <div class="term-header">
+          <span class="term-name">Temperature</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">A parameter (0.0 to 2.0) that controls <strong>output randomness</strong>. Low temperature (0) = deterministic, factual, consistent. High temperature (1-2) = creative, varied, sometimes surprising. Most applications use 0.7.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like a thermostat for creativity. Turn it down for financial reports. Turn it up for brainstorming sessions.</div>
+        <div class="term-example">temperature=0 → always same answer | temperature=1.5 → very creative/random</div>
+      </div>
+
+      <div class="term-card" data-term="token">
+        <div class="term-header">
+          <span class="term-name">Token</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">The <strong>basic unit an LLM processes</strong> — roughly a word or part of a word (~3-4 characters). LLMs don't read characters or full words — they read tokens. APIs charge per token. ~1000 tokens ≈ 750 words.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like the currency of LLMs. Everything costs tokens — your prompt, the response, every space and punctuation mark. More tokens = more cost.</div>
+        <div class="term-example">"Hello world" → ["Hello", " world"] = 2 tokens</div>
+        <div class="term-example">"unbelievable" → ["un", "believ", "able"] = 3 tokens</div>
+      </div>
+
+      <div class="term-card" data-term="tool-use">
+        <div class="term-header">
+          <span class="term-name">Tool Use</span>
+          <span class="term-category cat-agent">Agent</span>
+        </div>
+        <p class="term-definition">The ability for an LLM to <strong>call external functions</strong> (tools) during a conversation — web search, file read/write, API calls, code execution. You define the tools; the model decides when and how to use them.</p>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-agent">Agent</a> <a class="related-pill" href="#term-function-calling">Function Calling</a></div>
+      </div>
+
+      <div class="term-card" data-term="transformer">
+        <div class="term-header">
+          <span class="term-name">Transformer</span>
+          <span class="term-category cat-llm">LLM</span>
+        </div>
+        <p class="term-definition">The neural network architecture that powers virtually all modern LLMs. Uses <strong>self-attention</strong> to process all tokens in parallel and learn relationships between them. Introduced in 2017, it replaced RNNs as the dominant architecture.</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> If older AI was a conveyor belt (processing one word at a time), the Transformer is a conference table — everyone talks to everyone simultaneously, and the most relevant voices are amplified.</div>
+      </div>
+    </div>
+
+    <!-- ===== V ===== -->
+    <div class="term-group" id="group-V">
+      <div class="group-letter">V</div>
+
+      <div class="term-card" data-term="vector-database">
+        <div class="term-header">
+          <span class="term-name">Vector Database</span>
+          <span class="term-category cat-rag">RAG</span>
+        </div>
+        <p class="term-definition">A database designed to <strong>store and search embeddings (vectors)</strong> efficiently. Unlike SQL databases (exact match), vector DBs find the most <em>similar</em> vectors to a query using algorithms like ANN (Approximate Nearest Neighbor).</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like a library sorted by meaning instead of author. You don't search for a book by title — you describe what you want and the system finds the most semantically similar books.</div>
+        <div class="term-example">Examples: ChromaDB, Pinecone, Weaviate, Qdrant, FAISS</div>
+      </div>
+    </div>
+
+    <!-- ===== Z ===== -->
+    <div class="term-group" id="group-Z">
+      <div class="group-letter">Z</div>
+      <div class="term-card" data-term="zero-shot">
+        <div class="term-header">
+          <span class="term-name">Zero-Shot Prompting</span>
+          <span class="term-category cat-prompt">Prompting</span>
+        </div>
+        <p class="term-definition">Asking the model to perform a task with <strong>no examples</strong> — just instructions. Works well for common tasks the model has seen frequently during training (translation, summarization, classification).</p>
+        <div class="term-analogy"><span class="analogy-icon">💡</span> Like asking a bilingual friend to translate a sentence without giving examples of how you'd like it translated. They have enough experience to do it without guidance.</div>
+        <div class="related-terms">Related: <a class="related-pill" href="#term-one-shot">One-Shot</a> <a class="related-pill" href="#term-few-shot">Few-Shot</a></div>
+      </div>
+    </div>
+
+  </div><!-- end glossaryContent -->
+</div><!-- end glossary-layout -->
+
+<div class="page-nav">
+  <a class="btn btn-outline" href="projects.html">← Projects</a>
+  <span style="color:var(--text-dim);font-size:.85rem">Page 7 of 7 — Complete! 🎉</span>
+  <a class="btn btn-primary" href="index.html">Back to Home →</a>
+</div>
+
+<footer>
+  <p>AI Foundations &nbsp;·&nbsp; <a href="index.html">Home</a> · <a href="projects.html">Projects</a> · You've completed the course! 🎉</p>
+</footer>
+
+<script>
+// Build alpha navigation
+const groups = [...document.querySelectorAll('.term-group')];
+const letters = groups.map(g => g.id.replace('group-', ''));
+
+const alphaNav = document.getElementById('alphaNav');
+const alphaList = document.getElementById('alphaList');
+
+// All possible letters
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter => {
+  const hasTerms = letters.includes(letter);
+  // Alpha nav strip
+  const a = document.createElement('a');
+  a.href = hasTerms ? `#group-${letter}` : '#';
+  a.className = 'alpha-btn';
+  a.textContent = letter;
+  if (!hasTerms) { a.style.opacity = '.3'; a.style.pointerEvents = 'none'; }
+  alphaNav.appendChild(a);
+
+  // Sidebar list
+  const li = document.createElement('li');
+  const la = document.createElement('a');
+  la.href = hasTerms ? `#group-${letter}` : '#';
+  la.textContent = letter;
+  if (hasTerms) la.classList.add('has-terms');
+  else { la.style.opacity = '.3'; la.style.pointerEvents = 'none'; }
+  li.appendChild(la);
+  alphaList.appendChild(li);
+});
+
+// Search
+function filterTerms(query) {
+  const q = query.toLowerCase().trim();
+  const cards = document.querySelectorAll('.term-card');
+  let visible = 0;
+
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const term = card.dataset.term || '';
+    const match = !q || text.includes(q) || term.includes(q);
+    card.classList.toggle('hidden', !match);
+    if (match) visible++;
+  });
+
+  // Hide empty groups
+  groups.forEach(g => {
+    const visibleCards = g.querySelectorAll('.term-card:not(.hidden)');
+    g.classList.toggle('hidden', visibleCards.length === 0);
+  });
+
+  document.getElementById('termCount').textContent = q ? visible : document.querySelectorAll('.term-card').length;
+}
+
+// Set initial count
+document.getElementById('termCount').textContent = document.querySelectorAll('.term-card').length;
+</script>
+</body>
+</html>

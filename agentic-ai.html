@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Agentic AI — AI Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0f1117;--bg2:#181c27;--bg3:#1e2436;--card:#1a1f31;--border:#2a3050;--accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--accent4:#ffd166;--text:#e8eaf6;--text-muted:#8892b0;--text-dim:#3a4260;--code-bg:#0d1117;--nav-h:64px;--radius:12px;--radius-sm:6px;--font-head:'Sora','Segoe UI',sans-serif;--font-body:'Inter','Segoe UI',sans-serif;--font-mono:'JetBrains Mono','Fira Code',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 2rem;gap:1.5rem}
+.nav-brand{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--accent);text-decoration:none;margin-right:auto}
+.nav-brand span{color:var(--accent2)}
+.nav-links{display:flex;gap:.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:500;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--border)}
+.nav-links a.active{color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;border:none;background:none}
+.hamburger span{width:22px;height:2px;background:var(--text-muted);border-radius:2px}
+.progress-bar{height:3px;background:var(--border)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.page-layout{display:grid;grid-template-columns:240px 1fr;max-width:1200px;margin:0 auto}
+.sidebar{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;padding:2rem 1.5rem;border-right:1px solid var(--border)}
+.sidebar h4{font-family:var(--font-head);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:1rem;font-weight:700}
+.toc{list-style:none}
+.toc a{display:block;color:var(--text-muted);text-decoration:none;font-size:.85rem;padding:.35rem .75rem;border-radius:var(--radius-sm);margin-bottom:.1rem;border-left:2px solid transparent;transition:all .2s}
+.toc a:hover{color:var(--text);border-left-color:var(--accent)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(108,99,255,.08)}
+.content{padding:3rem 3rem 3rem 4rem;min-width:0}
+.page-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);background:rgba(0,212,170,.1);padding:.3rem .75rem;border-radius:20px;margin-bottom:1rem}
+h1{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;margin-bottom:1rem;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(135deg,var(--accent4),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-family:var(--font-head);font-size:1.7rem;font-weight:800;margin:3rem 0 1rem;letter-spacing:-.01em;scroll-margin-top:calc(var(--nav-h)+1rem)}
+h3{font-family:var(--font-head);font-size:1.15rem;font-weight:700;margin:1.75rem 0 .6rem;color:var(--accent4)}
+p{color:var(--text-muted);margin-bottom:1rem}
+strong{color:var(--text);font-weight:600}
+ul,ol{color:var(--text-muted);padding-left:1.5rem;margin-bottom:1rem}
+li{margin-bottom:.35rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin:1.5rem 0}
+.card h4{font-family:var(--font-head);font-weight:700;margin-bottom:.5rem;font-size:1rem}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;overflow-x:auto;margin:1rem 0;font-family:var(--font-mono);font-size:.85rem;line-height:1.6}
+code{font-family:var(--font-mono);font-size:.85rem;background:rgba(108,99,255,.15);padding:.1rem .35rem;border-radius:3px}
+pre code{background:none;padding:0}
+.code-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;margin-bottom:.3rem;font-family:var(--font-mono)}
+.comment{color:#4a5580}.kw{color:#c084fc}.str{color:#86efac}.num{color:#fbbf24}.fn{color:#60a5fa}
+.info-box{background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.2);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.info-box .info-label{font-weight:700;color:var(--accent);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.warn-box{background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.25);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.warn-box .warn-label{font-weight:700;color:var(--accent4);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.green-box{background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.2);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.green-box .green-label{font-weight:700;color:var(--accent2);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.analogy{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin:1.5rem 0;position:relative}
+.analogy::before{content:'💡';position:absolute;right:1.5rem;top:1.5rem;font-size:2rem;opacity:.4}
+.analogy .analogy-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent4);margin-bottom:.5rem}
+/* Agent loop diagram */
+.agent-loop{display:flex;flex-direction:column;gap:0;margin:2rem 0;position:relative}
+.agent-loop::before{content:'';position:absolute;left:28px;top:24px;bottom:24px;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--accent4),var(--accent3),var(--accent));opacity:.4}
+.loop-step{display:flex;gap:1.25rem;align-items:flex-start;padding:1rem 0}
+.loop-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;position:relative;z-index:1;border:2px solid}
+.loop-body{padding-top:.25rem}
+.loop-body h4{font-family:var(--font-head);font-weight:700;font-size:.95rem;margin-bottom:.2rem}
+.loop-body p{font-size:.85rem;margin:0}
+/* Tools grid */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;margin:1.25rem 0}
+.tool-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;text-align:center}
+.tool-card .tool-icon{font-size:1.5rem;margin-bottom:.4rem}
+.tool-card h5{font-family:var(--font-head);font-weight:700;font-size:.85rem;margin-bottom:.2rem}
+.tool-card p{font-size:.78rem;margin:0}
+/* Memory types */
+.memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0}
+.mem-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem}
+.mem-card .mem-icon{font-size:1.3rem;margin-bottom:.5rem}
+.mem-card h5{font-family:var(--font-head);font-weight:700;font-size:.9rem;margin-bottom:.4rem}
+.mem-card p{font-size:.83rem;margin:0}
+/* ReAct trace */
+.react-trace{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;font-family:var(--font-mono);font-size:.82rem;line-height:1.8}
+.trace-thought{color:#c084fc}
+.trace-action{color:#60a5fa}
+.trace-observation{color:#4ade80}
+.trace-answer{color:#fbbf24}
+/* Quiz */
+.quiz{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:2rem 0}
+.quiz h4{font-family:var(--font-head);font-weight:700;margin-bottom:1rem}
+.quiz-q{margin-bottom:1.25rem}
+.quiz-q p{color:var(--text);font-weight:500;margin-bottom:.6rem}
+.quiz-options{display:flex;flex-direction:column;gap:.4rem}
+.quiz-options label{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.65rem 1rem;cursor:pointer;font-size:.9rem;transition:.2s}
+.quiz-options label:hover{border-color:var(--accent)}
+.quiz-options input{accent-color:var(--accent)}
+.quiz-btn{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:.65rem 1.5rem;font-weight:600;cursor:pointer;font-size:.9rem;margin-top:.75rem}
+.quiz-result{margin-top:.75rem;font-weight:600;font-size:.9rem;display:none}
+.page-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;border-top:1px solid var(--border);gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#7c74ff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.85rem;color:var(--text-muted)}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:900px){.page-layout{grid-template-columns:1fr}.sidebar{display:none}.content{padding:2rem 1.5rem}.memory-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);flex-direction:column;padding:1rem}.nav-links.open{display:flex}.hamburger{display:flex}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html">AI<span>Foundations</span></a>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="prompt-engineering.html">Prompting</a></li>
+    <li><a href="llm.html">LLMs</a></li>
+    <li><a href="rag.html">RAG</a></li>
+    <li><a href="agentic-ai.html" class="active">Agents</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+  </ul>
+</nav>
+<div class="progress-bar"><div class="progress-fill" style="width:71%"></div></div>
+
+<div class="page-layout">
+  <aside class="sidebar">
+    <h4>Contents</h4>
+    <ul class="toc">
+      <li><a href="#what-are-agents">What Are Agents?</a></li>
+      <li><a href="#agent-loop">The Agent Loop</a></li>
+      <li><a href="#tools">Tool Usage</a></li>
+      <li><a href="#memory">Memory</a></li>
+      <li><a href="#planning">Planning</a></li>
+      <li><a href="#react">ReAct Pattern</a></li>
+      <li><a href="#multi-agent">Multi-Agent Systems</a></li>
+      <li><a href="#safety">Agent Safety</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#project">Mini Project</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <div class="page-tag">Module 4 — Agentic AI</div>
+    <h1>AI That <span class="grad">Acts in the World</span></h1>
+    <p style="font-size:1.05rem;max-width:600px">An AI agent doesn't just answer questions — it makes plans, uses tools, and takes actions to accomplish goals autonomously. This is where AI becomes genuinely powerful.</p>
+
+    <!-- WHAT ARE AGENTS -->
+    <h2 id="what-are-agents">What Are AI Agents?</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      An <strong>AI agent</strong> is an LLM that can <strong>perceive its environment, make decisions, and take actions</strong> using tools — iterating until a goal is complete. Unlike a simple chatbot (one question → one answer), an agent can execute multi-step plans autonomously.
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">🧑‍💼 Personal Assistant Analogy</div>
+      <h3 style="margin-top:.25rem;color:var(--accent4)">The Junior Employee</h3>
+      <p>Imagine you hire a brilliant new employee. You say: <em>"Research our top 3 competitors and prepare a comparison report by Friday."</em></p>
+      <p>A non-agent AI would say: <em>"Here's information about competitors..."</em> and stop.</p>
+      <p>An AI <strong>agent</strong> would: search the web, read competitor websites, analyze pricing pages, write the report, format it, and email it to you — all without you giving each step manually.</p>
+    </div>
+
+    <h3>Chatbot vs Agent</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0">
+      <div class="card" style="border-left:3px solid var(--text-dim)">
+        <h4>💬 Chatbot</h4>
+        <ul style="font-size:.88rem;margin-top:.5rem">
+          <li>One question → one answer</li>
+          <li>Stateless (no memory by default)</li>
+          <li>No tools, no actions</li>
+          <li>You give every instruction</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--accent4)">
+        <h4>🤖 Agent</h4>
+        <ul style="font-size:.88rem;margin-top:.5rem">
+          <li>One goal → many steps</li>
+          <li>Has memory across steps</li>
+          <li>Uses tools: web, code, files</li>
+          <li>Plans its own path to goal</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- AGENT LOOP -->
+    <h2 id="agent-loop">The Agent Loop</h2>
+    <p>Every agent runs on the same core loop. It keeps repeating until the goal is achieved:</p>
+
+    <div class="agent-loop">
+      <div class="loop-step">
+        <div class="loop-icon" style="background:rgba(108,99,255,.15);border-color:var(--accent)">🎯</div>
+        <div class="loop-body">
+          <h4>Receive Goal</h4>
+          <p>"Plan a 3-day trip to Tokyo for 2 people, budget $3000"</p>
+        </div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-icon" style="background:rgba(0,212,170,.15);border-color:var(--accent2)">🧠</div>
+        <div class="loop-body">
+          <h4>Think / Plan</h4>
+          <p>Break goal into subtasks: search flights → search hotels → build itinerary → calculate costs</p>
+        </div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-icon" style="background:rgba(255,209,102,.15);border-color:var(--accent4)">🔧</div>
+        <div class="loop-body">
+          <h4>Select & Use Tool</h4>
+          <p>Call <code>search_flights("NYC to Tokyo", "2025-08-01")</code></p>
+        </div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-icon" style="background:rgba(255,107,107,.15);border-color:var(--accent3)">👁️</div>
+        <div class="loop-body">
+          <h4>Observe Result</h4>
+          <p>Tool returns: "Flight found: $850/person, 14 hours"</p>
+        </div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-icon" style="background:rgba(108,99,255,.15);border-color:var(--accent)">🔄</div>
+        <div class="loop-body">
+          <h4>Decide: Done or Continue?</h4>
+          <p>Still need hotels and itinerary → loop back to Think/Plan</p>
+        </div>
+      </div>
+      <div class="loop-step">
+        <div class="loop-icon" style="background:rgba(0,212,170,.15);border-color:var(--accent2)">✅</div>
+        <div class="loop-body">
+          <h4>Return Final Answer</h4>
+          <p>Fully planned trip with flights, hotels, itinerary, and total cost breakdown</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLS -->
+    <h2 id="tools">Tool Usage</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      <strong>Tools</strong> (also called "function calling") are external functions the agent can call to interact with the world. The LLM decides <em>when</em> to call which tool and <em>what arguments</em> to pass. Your code executes the tool and returns the result.
+    </div>
+
+    <h3>Common Agent Tools</h3>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon">🌐</div>
+        <h5>web_search</h5>
+        <p>Search the internet for information</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">📄</div>
+        <h5>read_file</h5>
+        <p>Read contents of a local file</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">💾</div>
+        <h5>write_file</h5>
+        <p>Save text to a file</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🐍</div>
+        <h5>run_python</h5>
+        <p>Execute Python code</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">📧</div>
+        <h5>send_email</h5>
+        <p>Send emails programmatically</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🗄️</div>
+        <h5>query_database</h5>
+        <p>Run SQL queries</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🔗</div>
+        <h5>call_api</h5>
+        <p>Make HTTP requests to any API</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">📊</div>
+        <h5>make_chart</h5>
+        <p>Generate data visualizations</p>
+      </div>
+    </div>
+
+    <div class="code-label">Python — Defining Tools for Claude</div>
+    <pre><span class="kw">import</span> anthropic
+<span class="kw">import</span> json
+
+client = anthropic.Anthropic()
+
+<span class="comment"># Step 1: Define your tools as JSON schemas</span>
+tools = [
+    {
+        <span class="str">"name"</span>: <span class="str">"get_weather"</span>,
+        <span class="str">"description"</span>: <span class="str">"Get current weather for a city."</span>,
+        <span class="str">"input_schema"</span>: {
+            <span class="str">"type"</span>: <span class="str">"object"</span>,
+            <span class="str">"properties"</span>: {
+                <span class="str">"city"</span>: {
+                    <span class="str">"type"</span>: <span class="str">"string"</span>,
+                    <span class="str">"description"</span>: <span class="str">"The city name"</span>
+                },
+                <span class="str">"unit"</span>: {
+                    <span class="str">"type"</span>: <span class="str">"string"</span>,
+                    <span class="str">"enum"</span>: [<span class="str">"celsius"</span>, <span class="str">"fahrenheit"</span>]
+                }
+            },
+            <span class="str">"required"</span>: [<span class="str">"city"</span>]
+        }
+    },
+    {
+        <span class="str">"name"</span>: <span class="str">"search_web"</span>,
+        <span class="str">"description"</span>: <span class="str">"Search the web for information."</span>,
+        <span class="str">"input_schema"</span>: {
+            <span class="str">"type"</span>: <span class="str">"object"</span>,
+            <span class="str">"properties"</span>: {
+                <span class="str">"query"</span>: {<span class="str">"type"</span>: <span class="str">"string"</span>, <span class="str">"description"</span>: <span class="str">"Search query"</span>}
+            },
+            <span class="str">"required"</span>: [<span class="str">"query"</span>]
+        }
+    }
+]
+
+<span class="comment"># Step 2: Define actual Python functions that implement the tools</span>
+<span class="kw">def</span> <span class="fn">get_weather</span>(city: str, unit: str = <span class="str">"celsius"</span>) -> dict:
+    <span class="comment"># In real life: call a weather API</span>
+    <span class="kw">return</span> {<span class="str">"city"</span>: city, <span class="str">"temp"</span>: <span class="num">22</span>, <span class="str">"condition"</span>: <span class="str">"Sunny"</span>, <span class="str">"unit"</span>: unit}
+
+<span class="kw">def</span> <span class="fn">search_web</span>(query: str) -> str:
+    <span class="comment"># In real life: call a search API like Serper or Tavily</span>
+    <span class="kw">return</span> f<span class="str">"Search results for '{query}': [sample result 1, sample result 2]"</span>
+
+<span class="comment"># Tool dispatcher — routes tool_name → function</span>
+TOOL_MAP = {<span class="str">"get_weather"</span>: get_weather, <span class="str">"search_web"</span>: search_web}</pre>
+
+    <div class="code-label">Python — The Agent Loop with Tool Calls</div>
+    <pre><span class="kw">def</span> <span class="fn">run_agent</span>(user_goal: str) -> str:
+    <span class="str">"""Run the agent loop until goal is complete."""</span>
+    messages = [{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: user_goal}]
+
+    <span class="kw">while</span> <span class="kw">True</span>:
+        <span class="comment"># Ask Claude what to do next</span>
+        response = client.messages.create(
+            model=<span class="str">"claude-opus-4-6"</span>,
+            max_tokens=<span class="num">1024</span>,
+            tools=tools,
+            messages=messages
+        )
+
+        <span class="comment"># If Claude is done → return final answer</span>
+        <span class="kw">if</span> response.stop_reason == <span class="str">"end_turn"</span>:
+            <span class="kw">return</span> response.content[<span class="num">0</span>].text
+
+        <span class="comment"># If Claude wants to use a tool</span>
+        <span class="kw">if</span> response.stop_reason == <span class="str">"tool_use"</span>:
+            <span class="comment"># Add Claude's response (including tool calls) to history</span>
+            messages.append({<span class="str">"role"</span>: <span class="str">"assistant"</span>, <span class="str">"content"</span>: response.content})
+
+            tool_results = []
+            <span class="kw">for</span> block <span class="kw">in</span> response.content:
+                <span class="kw">if</span> block.type == <span class="str">"tool_use"</span>:
+                    <span class="kw">print</span>(f<span class="str">"🔧 Calling tool: {block.name}({block.input})"</span>)
+
+                    <span class="comment"># Execute the tool</span>
+                    func = TOOL_MAP[block.name]
+                    result = func(**block.input)
+
+                    tool_results.append({
+                        <span class="str">"type"</span>: <span class="str">"tool_result"</span>,
+                        <span class="str">"tool_use_id"</span>: block.id,
+                        <span class="str">"content"</span>: json.dumps(result)
+                    })
+
+            <span class="comment"># Feed tool results back to Claude</span>
+            messages.append({<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: tool_results})
+
+<span class="comment"># Test the agent</span>
+answer = run_agent(<span class="str">"What's the weather in Tokyo and Paris right now?"</span>)
+<span class="kw">print</span>(answer)</pre>
+
+    <!-- MEMORY -->
+    <h2 id="memory">Memory in AI Agents</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      <strong>Agent memory</strong> is how an agent stores and retrieves information across interactions. Without memory, every agent run starts from scratch. There are four types of memory, each serving a different purpose.
+    </div>
+
+    <div class="memory-grid">
+      <div class="mem-card">
+        <div class="mem-icon">💬</div>
+        <h5>In-Context Memory</h5>
+        <p>The current conversation. Everything in the context window. Temporary — lost when context ends.</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-icon">💾</div>
+        <h5>External Memory</h5>
+        <p>Files, databases, or vector stores the agent can read/write. Persists across sessions.</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-icon">🧠</div>
+        <h5>In-Weights Memory</h5>
+        <p>Knowledge baked into the model during training. Can't be changed at runtime.</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-icon">⚡</div>
+        <h5>In-Cache Memory</h5>
+        <p>KV cache — speeds up re-processing repeated context. Handled by the infrastructure.</p>
+      </div>
+    </div>
+
+    <div class="code-label">Python — Simple Persistent Agent Memory</div>
+    <pre><span class="kw">import</span> json, os
+
+<span class="kw">class</span> AgentMemory:
+    <span class="kw">def</span> __init__(self, file_path: str = <span class="str">"agent_memory.json"</span>):
+        self.file_path = file_path
+        self.memory = self._load()
+
+    <span class="kw">def</span> _load(self):
+        <span class="kw">if</span> os.path.exists(self.file_path):
+            <span class="kw">with</span> open(self.file_path) <span class="kw">as</span> f:
+                <span class="kw">return</span> json.load(f)
+        <span class="kw">return</span> {<span class="str">"facts"</span>: [], <span class="str">"conversations"</span>: []}
+
+    <span class="kw">def</span> remember(self, fact: str):
+        <span class="str">"""Store an important fact."""</span>
+        self.memory[<span class="str">"facts"</span>].append(fact)
+        self._save()
+
+    <span class="kw">def</span> recall(self) -> str:
+        <span class="str">"""Retrieve all stored facts as a string."""</span>
+        <span class="kw">if</span> <span class="kw">not</span> self.memory[<span class="str">"facts"</span>]:
+            <span class="kw">return</span> <span class="str">"No memories stored yet."</span>
+        <span class="kw">return</span> <span class="str">"\n"</span>.join([f<span class="str">"- {f}"</span> <span class="kw">for</span> f <span class="kw">in</span> self.memory[<span class="str">"facts"</span>]])
+
+    <span class="kw">def</span> _save(self):
+        <span class="kw">with</span> open(self.file_path, <span class="str">"w"</span>) <span class="kw">as</span> f:
+            json.dump(self.memory, f, indent=<span class="num">2</span>)
+
+<span class="comment"># Usage</span>
+mem = AgentMemory()
+mem.remember(<span class="str">"User prefers Python over JavaScript"</span>)
+mem.remember(<span class="str">"User is building a travel planning app"</span>)
+<span class="kw">print</span>(mem.recall())</pre>
+
+    <!-- PLANNING -->
+    <h2 id="planning">Planning — Breaking Down Goals</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      <strong>Planning</strong> is the agent's ability to decompose a complex goal into a sequence of smaller, achievable steps — and then execute them in order, adapting when things go wrong.
+    </div>
+
+    <h3>Common Planning Strategies</h3>
+    <div class="card" style="border-left:3px solid var(--accent4)">
+      <h4>1. Sequential Planning</h4>
+      <p style="font-size:.9rem">Simple: do step 1, then step 2, then step 3. Good for tasks with a clear, predictable order.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent2)">
+      <h4>2. Tree-of-Thought Planning</h4>
+      <p style="font-size:.9rem">Explore multiple approaches simultaneously. Like a chess player thinking "what if I move this piece vs that piece." Good for open-ended creative or strategic tasks.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <h4>3. Plan-and-Execute</h4>
+      <p style="font-size:.9rem">First create the full plan, then execute each step. The plan can be revised when a step fails. Most production agents use this.</p>
+    </div>
+
+    <!-- REACT PATTERN -->
+    <h2 id="react">The ReAct Pattern</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      <strong>ReAct</strong> (Reasoning + Acting) is the most popular agent pattern. The agent alternates between <em>thinking</em> about what to do and <em>acting</em> (calling a tool). Each thought-action-observation cycle moves it closer to the goal.
+    </div>
+
+    <div class="react-trace">
+<span class="trace-thought">THOUGHT: The user wants to know the population of Tokyo and whether it's bigger than New York.
+I need to search for both cities' populations.</span>
+
+<span class="trace-action">ACTION: search_web("Tokyo population 2024")</span>
+<span class="trace-observation">OBSERVATION: Tokyo metropolitan area population: 37.4 million (2024)</span>
+
+<span class="trace-action">ACTION: search_web("New York City population 2024")</span>
+<span class="trace-observation">OBSERVATION: New York City population: 8.3 million (2024)</span>
+
+<span class="trace-thought">THOUGHT: I now have both populations.
+Tokyo (37.4M) is significantly larger than NYC (8.3M).
+I have enough information to answer the question.</span>
+
+<span class="trace-answer">FINAL ANSWER: Tokyo's population (37.4 million) is approximately 4.5x larger than New York City's (8.3 million).</span>
+    </div>
+
+    <!-- MULTI-AGENT -->
+    <h2 id="multi-agent">Multi-Agent Systems</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      A <strong>multi-agent system</strong> is multiple specialized AI agents working together, each handling a specific part of a complex task. One agent orchestrates the others.
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">🏢 Company Analogy</div>
+      <h3 style="margin-top:.25rem;color:var(--accent4)">The AI Startup Team</h3>
+      <p>Instead of one generalist employee doing everything (which is slow and error-prone), you have a team:</p>
+      <ul style="font-size:.9rem;margin-top:.5rem">
+        <li>🧑‍💼 <strong>Manager Agent</strong> — receives the goal, delegates to specialists</li>
+        <li>🔍 <strong>Research Agent</strong> — specializes in web search and information gathering</li>
+        <li>✍️ <strong>Writer Agent</strong> — specializes in creating polished written content</li>
+        <li>✅ <strong>Reviewer Agent</strong> — checks output for quality and accuracy</li>
+      </ul>
+    </div>
+
+    <!-- SAFETY -->
+    <h2 id="safety">⚠️ Agent Safety</h2>
+    <div class="warn-box">
+      <div class="warn-label">Critical: Agents Can Cause Real Harm</div>
+      <p style="margin:0">Unlike a chatbot that just produces text, agents can send emails, delete files, make API calls, and spend money. Always apply these guardrails:</p>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--accent3)">
+      <h4>Essential Safety Guardrails</h4>
+      <ul style="font-size:.9rem;margin-top:.5rem">
+        <li><strong>Human-in-the-loop:</strong> For irreversible actions (send email, delete data), require human confirmation</li>
+        <li><strong>Sandboxing:</strong> Run code in isolated environments; never give agents access to production systems during testing</li>
+        <li><strong>Rate limiting:</strong> Limit how many API calls, emails, or writes an agent can make per run</li>
+        <li><strong>Logging:</strong> Record every tool call and its result — essential for debugging</li>
+        <li><strong>Max iterations:</strong> Always set a maximum loop count (e.g., 20 steps) to prevent infinite loops</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <h2 id="quiz">🧠 Quiz</h2>
+    <div class="quiz">
+      <h4>Test Your Agentic AI Knowledge</h4>
+      <div class="quiz-q">
+        <p>1. What is the main difference between a chatbot and an agent?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q1" value="a"/> Chatbots are faster</label>
+          <label><input type="radio" name="q1" value="b"/> Agents can use tools and take multi-step actions toward a goal</label>
+          <label><input type="radio" name="q1" value="c"/> Chatbots are more intelligent</label>
+          <label><input type="radio" name="q1" value="d"/> Agents only work with images</label>
+        </div>
+      </div>
+      <div class="quiz-q">
+        <p>2. What does "ReAct" stand for?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q2" value="a"/> Real-time Actions</label>
+          <label><input type="radio" name="q2" value="b"/> Reasoning and Acting</label>
+          <label><input type="radio" name="q2" value="c"/> Retrieval and Context</label>
+          <label><input type="radio" name="q2" value="d"/> React JavaScript Framework</label>
+        </div>
+      </div>
+      <div class="quiz-q">
+        <p>3. Why should agents have a maximum iteration limit?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q3" value="a"/> To make them faster</label>
+          <label><input type="radio" name="q3" value="b"/> To save API costs only</label>
+          <label><input type="radio" name="q3" value="c"/> To prevent infinite loops and uncontrolled actions</label>
+          <label><input type="radio" name="q3" value="d"/> Agents don't need iteration limits</label>
+        </div>
+      </div>
+      <button class="quiz-btn" onclick="gradeQuiz()">Check Answers</button>
+      <div class="quiz-result" id="quiz-result"></div>
+    </div>
+
+    <!-- MINI PROJECT -->
+    <h2 id="project">🛠️ Mini Project: AI Travel Planner Agent</h2>
+    <div class="card" style="border-color:rgba(255,209,102,.4)">
+      <h4>Goal: Build an agent that plans complete trips</h4>
+      <p>The agent will use tools to search flights, find hotels, and build an itinerary — all in one run.</p>
+
+      <h4 style="margin-top:1.25rem">Folder Structure</h4>
+      <pre style="font-size:.82rem">travel_agent/
+├── main.py          # Entry point + agent loop
+├── tools.py         # Tool implementations
+├── memory.py        # Trip history persistence
+└── requirements.txt</pre>
+
+      <div class="code-label">tools.py — Mock Travel Tools</div>
+      <pre><span class="kw">import</span> json
+
+<span class="comment"># In production, replace with real API calls</span>
+
+<span class="kw">def</span> <span class="fn">search_flights</span>(origin: str, destination: str, date: str) -> dict:
+    <span class="str">"""Mock flight search."""</span>
+    <span class="kw">return</span> {
+        <span class="str">"flights"</span>: [
+            {<span class="str">"airline"</span>: <span class="str">"ANA"</span>, <span class="str">"price"</span>: <span class="num">850</span>, <span class="str">"duration"</span>: <span class="str">"14h"</span>, <span class="str">"stops"</span>: <span class="num">0</span>},
+            {<span class="str">"airline"</span>: <span class="str">"JAL"</span>, <span class="str">"price"</span>: <span class="num">920</span>, <span class="str">"duration"</span>: <span class="str">"13h"</span>, <span class="str">"stops"</span>: <span class="num">0</span>},
+        ]
+    }
+
+<span class="kw">def</span> <span class="fn">search_hotels</span>(city: str, checkin: str, nights: int, budget: int) -> dict:
+    <span class="str">"""Mock hotel search."""</span>
+    <span class="kw">return</span> {
+        <span class="str">"hotels"</span>: [
+            {<span class="str">"name"</span>: <span class="str">"Shinjuku Granbell"</span>, <span class="str">"price_per_night"</span>: <span class="num">120</span>, <span class="str">"rating"</span>: <span class="num">4.3</span>},
+            {<span class="str">"name"</span>: <span class="str">"Park Hyatt Tokyo"</span>, <span class="str">"price_per_night"</span>: <span class="num">380</span>, <span class="str">"rating"</span>: <span class="num">4.9</span>},
+        ]
+    }
+
+<span class="kw">def</span> <span class="fn">get_attractions</span>(city: str, interests: list) -> dict:
+    <span class="str">"""Get top attractions for a city."""</span>
+    <span class="kw">return</span> {
+        <span class="str">"attractions"</span>: [
+            {<span class="str">"name"</span>: <span class="str">"Senso-ji Temple"</span>, <span class="str">"type"</span>: <span class="str">"culture"</span>, <span class="str">"duration"</span>: <span class="str">"2h"</span>},
+            {<span class="str">"name"</span>: <span class="str">"Shibuya Crossing"</span>, <span class="str">"type"</span>: <span class="str">"landmark"</span>, <span class="str">"duration"</span>: <span class="str">"1h"</span>},
+            {<span class="str">"name"</span>: <span class="str">"TeamLab Planets"</span>, <span class="str">"type"</span>: <span class="str">"art"</span>, <span class="str">"duration"</span>: <span class="str">"3h"</span>},
+        ]
+    }
+
+TOOL_MAP = {
+    <span class="str">"search_flights"</span>: search_flights,
+    <span class="str">"search_hotels"</span>: search_hotels,
+    <span class="str">"get_attractions"</span>: get_attractions
+}</pre>
+
+      <div class="code-label">main.py — The Travel Agent</div>
+      <pre><span class="kw">import</span> anthropic, json
+<span class="kw">from</span> tools <span class="kw">import</span> TOOL_MAP
+
+client = anthropic.Anthropic()
+
+TOOLS_SCHEMA = [
+    {
+        <span class="str">"name"</span>: <span class="str">"search_flights"</span>,
+        <span class="str">"description"</span>: <span class="str">"Search for available flights"</span>,
+        <span class="str">"input_schema"</span>: {
+            <span class="str">"type"</span>: <span class="str">"object"</span>,
+            <span class="str">"properties"</span>: {
+                <span class="str">"origin"</span>: {<span class="str">"type"</span>: <span class="str">"string"</span>},
+                <span class="str">"destination"</span>: {<span class="str">"type"</span>: <span class="str">"string"</span>},
+                <span class="str">"date"</span>: {<span class="str">"type"</span>: <span class="str">"string"</span>}
+            },
+            <span class="str">"required"</span>: [<span class="str">"origin"</span>, <span class="str">"destination"</span>, <span class="str">"date"</span>]
+        }
+    }
+    <span class="comment"># Add search_hotels and get_attractions similarly...</span>
+]
+
+<span class="kw">def</span> <span class="fn">travel_agent</span>(user_request: str) -> str:
+    messages = [{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: user_request}]
+    system = <span class="str">"""You are a helpful travel planning agent.
+Use your tools to search flights, hotels, and attractions.
+Always search for information before making recommendations.
+Format the final plan clearly with costs and timing."""</span>
+
+    max_steps = <span class="num">10</span>  <span class="comment"># Safety limit</span>
+    <span class="kw">for</span> step <span class="kw">in</span> range(max_steps):
+        response = client.messages.create(
+            model=<span class="str">"claude-opus-4-6"</span>,
+            max_tokens=<span class="num">2048</span>,
+            system=system,
+            tools=TOOLS_SCHEMA,
+            messages=messages
+        )
+
+        <span class="kw">if</span> response.stop_reason == <span class="str">"end_turn"</span>:
+            <span class="kw">return</span> response.content[<span class="num">0</span>].text
+
+        messages.append({<span class="str">"role"</span>: <span class="str">"assistant"</span>, <span class="str">"content"</span>: response.content})
+        tool_results = []
+        <span class="kw">for</span> block <span class="kw">in</span> response.content:
+            <span class="kw">if</span> block.type == <span class="str">"tool_use"</span>:
+                result = TOOL_MAP[block.name](**block.input)
+                tool_results.append({
+                    <span class="str">"type"</span>: <span class="str">"tool_result"</span>,
+                    <span class="str">"tool_use_id"</span>: block.id,
+                    <span class="str">"content"</span>: json.dumps(result)
+                })
+        messages.append({<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: tool_results})
+
+    <span class="kw">return</span> <span class="str">"Max steps reached."</span>
+
+<span class="comment"># Try it!</span>
+plan = travel_agent(
+    <span class="str">"Plan a 3-day trip to Tokyo from NYC in August. Budget: $3000 for 2 people."</span>
+)
+<span class="kw">print</span>(plan)</pre>
+
+      <h4 style="margin-top:1.5rem">Challenges:</h4>
+      <ul style="color:var(--text-muted);font-size:.9rem;margin-top:.5rem">
+        <li>🟢 Run the travel agent and get a complete trip plan</li>
+        <li>🟡 Add a <code>calculate_total_cost</code> tool that sums up all expenses</li>
+        <li>🔴 Add persistent memory so the agent remembers your travel preferences</li>
+        <li>⭐ Connect to real APIs (Amadeus for flights, Booking.com for hotels)</li>
+      </ul>
+    </div>
+
+    <div class="page-nav">
+      <a class="btn btn-outline" href="rag.html">← RAG</a>
+      <span style="color:var(--text-dim);font-size:.85rem">Page 5 of 7</span>
+      <a class="btn btn-primary" href="projects.html">Next: Projects →</a>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p>AI Foundations &nbsp;·&nbsp; <a href="index.html">Home</a> · <a href="glossary.html">Glossary</a> · <a href="projects.html">Projects</a></p>
+</footer>
+<script>
+function gradeQuiz(){
+  const answers={q1:'b',q2:'b',q3:'c'};
+  let score=0;
+  for(const[q,c] of Object.entries(answers)){
+    const s=document.querySelector(`input[name="${q}"]:checked`);
+    if(s&&s.value===c)score++;
+  }
+  const r=document.getElementById('quiz-result');
+  r.style.display='block';
+  r.style.color=score===3?'#4ade80':score>=2?'#fbbf24':'#f87171';
+  r.textContent=`${score}/3 correct! ${score===3?'Perfect! 🎉':'Review the agent loop and ReAct sections.'}`;
+}
+const headings=document.querySelectorAll('h2[id]');
+const tocLinks=document.querySelectorAll('.toc a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  headings.forEach(h=>{if(h.getBoundingClientRect().top<120)current=h.id});
+  tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});
+});
+</script>
+</body>
+</html>

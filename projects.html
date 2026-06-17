@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Projects — AI Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0f1117;--bg2:#181c27;--card:#1a1f31;--border:#2a3050;--accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--accent4:#ffd166;--text:#e8eaf6;--text-muted:#8892b0;--text-dim:#3a4260;--code-bg:#0d1117;--nav-h:64px;--radius:12px;--radius-sm:6px;--font-head:'Sora','Segoe UI',sans-serif;--font-body:'Inter','Segoe UI',sans-serif;--font-mono:'JetBrains Mono','Fira Code',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 2rem;gap:1.5rem}
+.nav-brand{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--accent);text-decoration:none;margin-right:auto}
+.nav-brand span{color:var(--accent2)}
+.nav-links{display:flex;gap:.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:500;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--border)}
+.nav-links a.active{color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;border:none;background:none}
+.hamburger span{width:22px;height:2px;background:var(--text-muted);border-radius:2px}
+.progress-bar{height:3px;background:var(--border)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.page-hero{padding:4rem 2rem 2rem;max-width:1100px;margin:0 auto}
+.page-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent4);background:rgba(255,209,102,.1);padding:.3rem .75rem;border-radius:20px;margin-bottom:1rem}
+h1{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;margin-bottom:1rem;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-family:var(--font-head);font-size:1.5rem;font-weight:800;margin-bottom:.75rem;letter-spacing:-.01em}
+h3{font-family:var(--font-head);font-size:1.1rem;font-weight:700;margin:1.5rem 0 .5rem;color:var(--accent2)}
+p{color:var(--text-muted);margin-bottom:1rem}
+strong{color:var(--text);font-weight:600}
+ul,ol{color:var(--text-muted);padding-left:1.5rem;margin-bottom:1rem}
+li{margin-bottom:.35rem}
+/* Project cards hero row */
+.projects-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;max-width:1100px;margin:0 auto;padding:0 2rem 3rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:.2s;cursor:pointer;text-decoration:none;display:block}
+.proj-card:hover{transform:translateY(-3px);border-color:rgba(108,99,255,.4)}
+.proj-card .proj-num{font-family:var(--font-head);font-size:2.5rem;font-weight:800;line-height:1;color:var(--text-dim);margin-bottom:.5rem}
+.proj-card .proj-difficulty{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.proj-card h3{font-size:.95rem;margin:0 0 .35rem;color:var(--text)}
+.proj-card p{font-size:.82rem;margin:0}
+.easy{color:var(--accent2)}
+.medium{color:var(--accent4)}
+.hard{color:var(--accent3)}
+/* Project detail sections */
+.project-section{max-width:1100px;margin:0 auto;padding:3rem 2rem;border-top:1px solid var(--border)}
+.project-header{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.project-number{font-family:var(--font-head);font-size:4rem;font-weight:800;line-height:1;opacity:.2;flex-shrink:0}
+.project-meta{flex:1}
+.project-meta .difficulty-badge{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.25rem .65rem;border-radius:20px;margin-bottom:.5rem}
+/* Steps list */
+.steps-list{counter-reset:steps;list-style:none;padding:0;margin:1rem 0}
+.steps-list li{counter-increment:steps;display:flex;gap:1rem;margin-bottom:1rem;align-items:flex-start}
+.steps-list li::before{content:counter(steps);min-width:28px;height:28px;border-radius:50%;background:rgba(108,99,255,.2);border:1px solid rgba(108,99,255,.4);color:var(--accent);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.15rem}
+/* Architecture diagram */
+.arch{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1rem 0;font-family:var(--font-mono);font-size:.82rem;line-height:2;overflow-x:auto;white-space:pre}
+.arch-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;margin-bottom:.5rem;font-family:var(--font-mono)}
+/* Code */
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;overflow-x:auto;margin:1rem 0;font-family:var(--font-mono);font-size:.82rem;line-height:1.6}
+code{font-family:var(--font-mono);font-size:.85rem;background:rgba(108,99,255,.15);padding:.1rem .35rem;border-radius:3px}
+pre code{background:none;padding:0}
+.code-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;margin-bottom:.3rem;font-family:var(--font-mono)}
+.comment{color:#4a5580}.kw{color:#c084fc}.str{color:#86efac}.num{color:#fbbf24}.fn{color:#60a5fa}
+/* Folder tree */
+.folder-tree{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;font-family:var(--font-mono);font-size:.82rem;line-height:1.8;margin:1rem 0}
+.folder-tree .dir{color:var(--accent4)}
+.folder-tree .file{color:var(--text-muted)}
+.folder-tree .note{color:var(--text-dim)}
+/* Info / warn boxes */
+.info-box{background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.2);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.info-box .info-label{font-weight:700;color:var(--accent);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+/* Tech stack pills */
+.tech-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.pill{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:.25rem .75rem;font-size:.78rem;font-weight:600;color:var(--text-muted)}
+/* page nav */
+.page-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem;border-top:1px solid var(--border);gap:1rem;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#7c74ff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.85rem;color:var(--text-muted)}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:768px){.nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);flex-direction:column;padding:1rem}.nav-links.open{display:flex}.hamburger{display:flex}.project-number{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html">AI<span>Foundations</span></a>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="prompt-engineering.html">Prompting</a></li>
+    <li><a href="llm.html">LLMs</a></li>
+    <li><a href="rag.html">RAG</a></li>
+    <li><a href="agentic-ai.html">Agents</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+  </ul>
+</nav>
+<div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+
+<div class="page-hero">
+  <div class="page-tag">Module 6 — Build & Ship</div>
+  <h1>Real-World <span class="grad">Projects</span></h1>
+  <p style="font-size:1.05rem;max-width:600px">Four complete projects with architecture, folder structure, and step-by-step build guides. Start from the first, finish all four, and you'll have a solid AI portfolio.</p>
+</div>
+
+<!-- PROJECT OVERVIEW CARDS -->
+<div class="projects-overview">
+  <a class="proj-card" href="#project1">
+    <div class="proj-num">01</div>
+    <div class="proj-difficulty easy">Beginner · ~1 hour</div>
+    <h3>Prompt Generator</h3>
+    <p>An AI that improves weak prompts automatically</p>
+  </a>
+  <a class="proj-card" href="#project2">
+    <div class="proj-num">02</div>
+    <div class="proj-difficulty easy">Beginner · ~2 hours</div>
+    <h3>AI Chatbot</h3>
+    <p>A CLI chatbot with persistent memory and personas</p>
+  </a>
+  <a class="proj-card" href="#project3">
+    <div class="proj-num">03</div>
+    <div class="proj-difficulty medium">Intermediate · ~4 hours</div>
+    <h3>PDF RAG System</h3>
+    <p>Chat with any PDF using retrieval-augmented generation</p>
+  </a>
+  <a class="proj-card" href="#project4">
+    <div class="proj-num">04</div>
+    <div class="proj-difficulty hard">Advanced · ~6 hours</div>
+    <h3>Research Agent</h3>
+    <p>A fully autonomous research and report writing agent</p>
+  </a>
+</div>
+
+<!-- ===== PROJECT 1 ===== -->
+<div class="project-section" id="project1">
+  <div class="project-header">
+    <div class="project-number">01</div>
+    <div class="project-meta">
+      <div class="difficulty-badge" style="background:rgba(0,212,170,.1);color:var(--accent2)">Beginner · ~1 hour</div>
+      <h2>Prompt Generator</h2>
+      <p>Build a tool that takes a vague, bad prompt and rewrites it using best-practice techniques from the Prompt Engineering module. A great first project to tie theory to code.</p>
+      <div class="tech-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Anthropic SDK</span>
+        <span class="pill">CLI</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Objective</h3>
+  <p>The user types a weak prompt. Your app calls Claude with a meta-prompt that instructs it to analyze and rewrite the prompt — applying role, context, format, and CoT techniques where appropriate.</p>
+
+  <h3>Architecture</h3>
+  <div class="arch">User Input (weak prompt)
+        │
+        ▼
+┌─────────────────────┐
+│   Meta-Prompt       │  ← Instructs Claude to act as a prompt engineer
+│   Builder           │
+└─────────────────────┘
+        │
+        ▼
+┌─────────────────────┐
+│   Claude API        │  ← claude-opus-4-6
+└─────────────────────┘
+        │
+        ▼
+┌─────────────────────┐
+│   Output Parser     │  ← Extracts: analysis, improved prompt, changes
+└─────────────────────┘
+        │
+        ▼
+  Pretty-printed output to terminal</div>
+
+  <h3>Folder Structure</h3>
+  <div class="folder-tree">
+<span class="dir">prompt_generator/</span>
+├── <span class="file">main.py</span>          <span class="note"># Entry point, CLI loop</span>
+├── <span class="file">improver.py</span>      <span class="note"># Core prompt improvement logic</span>
+├── <span class="file">templates.py</span>     <span class="note"># Prompt templates for different improvements</span>
+├── <span class="file">.env</span>             <span class="note"># ANTHROPIC_API_KEY=sk-...</span>
+└── <span class="file">requirements.txt</span> <span class="note"># anthropic, python-dotenv</span>
+  </div>
+
+  <h3>Build Steps</h3>
+  <ol class="steps-list">
+    <li>Set up project folder and install dependencies: <code>pip install anthropic python-dotenv</code></li>
+    <li>Create <code>.env</code> file with your Anthropic API key</li>
+    <li>Write the meta-prompt in <code>improver.py</code> that instructs Claude to analyze and rewrite prompts</li>
+    <li>Add output parsing to extract the three sections (Analysis / Improved Prompt / Changes)</li>
+    <li>Build the CLI loop in <code>main.py</code> with a clean terminal interface</li>
+    <li>Test with 5+ bad prompts and verify quality improvements</li>
+  </ol>
+
+  <div class="code-label">improver.py</div>
+  <pre><span class="kw">import</span> anthropic
+<span class="kw">from</span> dotenv <span class="kw">import</span> load_dotenv
+
+load_dotenv()
+client = anthropic.Anthropic()
+
+META_PROMPT = <span class="str">"""You are a world-class prompt engineer.
+Analyze the given prompt and rewrite it using best practices.
+
+Apply these techniques where appropriate:
+- Clear role assignment
+- Specific context
+- Explicit format requirements  
+- Length/scope constraints
+- Chain-of-thought triggers for complex reasoning
+- Few-shot examples if needed
+
+Respond EXACTLY in this format:
+
+ANALYSIS:
+[What's missing or weak about the original prompt]
+
+IMPROVED PROMPT:
+[Your rewritten, high-quality version]
+
+CHANGES MADE:
+• [Change 1 and why]
+• [Change 2 and why]
+• [Change 3 and why]"""</span>
+
+<span class="kw">def</span> <span class="fn">improve_prompt</span>(weak_prompt: str) -> dict:
+    response = client.messages.create(
+        model=<span class="str">"claude-opus-4-6"</span>,
+        max_tokens=<span class="num">1000</span>,
+        system=META_PROMPT,
+        messages=[{
+            <span class="str">"role"</span>: <span class="str">"user"</span>,
+            <span class="str">"content"</span>: f<span class="str">"Improve this prompt:\n\n{weak_prompt}"</span>
+        }]
+    )
+    text = response.content[<span class="num">0</span>].text
+
+    <span class="comment"># Parse sections</span>
+    sections = {}
+    <span class="kw">for</span> section <span class="kw">in</span> [<span class="str">"ANALYSIS"</span>, <span class="str">"IMPROVED PROMPT"</span>, <span class="str">"CHANGES MADE"</span>]:
+        start = text.find(section + <span class="str">":"</span>)
+        <span class="kw">if</span> start != -<span class="num">1</span>:
+            next_section = len(text)
+            <span class="kw">for</span> other <span class="kw">in</span> [<span class="str">"ANALYSIS"</span>, <span class="str">"IMPROVED PROMPT"</span>, <span class="str">"CHANGES MADE"</span>]:
+                pos = text.find(other + <span class="str">":"</span>, start + <span class="num">1</span>)
+                <span class="kw">if</span> pos != -<span class="num">1</span> <span class="kw">and</span> pos < next_section:
+                    next_section = pos
+            sections[section] = text[start + len(section) + <span class="num">1</span>:next_section].strip()
+    <span class="kw">return</span> sections
+
+<span class="comment"># main.py usage:</span>
+<span class="comment"># result = improve_prompt("write about AI")</span>
+<span class="comment"># print(result["IMPROVED PROMPT"])</span></pre>
+</div>
+
+<!-- ===== PROJECT 2 ===== -->
+<div class="project-section" id="project2">
+  <div class="project-header">
+    <div class="project-number">02</div>
+    <div class="project-meta">
+      <div class="difficulty-badge" style="background:rgba(0,212,170,.1);color:var(--accent2)">Beginner · ~2 hours</div>
+      <h2>AI Chatbot with Personas</h2>
+      <p>Build a full-featured CLI chatbot that maintains conversation memory, supports multiple personas, and saves/loads chat history. This solidifies your understanding of LLM context management.</p>
+      <div class="tech-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Anthropic SDK</span>
+        <span class="pill">JSON persistence</span>
+        <span class="pill">CLI</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Architecture</h3>
+  <div class="arch">User Message
+      │
+      ▼
+┌──────────────────────────────────────┐
+│  Chat Engine                         │
+│  ├── System Prompt (persona)         │
+│  ├── Conversation History (list)     │
+│  └── Token Counter                   │
+└──────────────────────────────────────┘
+      │  API Call with full history
+      ▼
+  Claude API
+      │  Response
+      ▼
+┌──────────────────────────────────────┐
+│  Response Handler                    │
+│  ├── Append to history               │
+│  ├── Trim if > max_tokens            │
+│  └── Auto-save to JSON               │
+└──────────────────────────────────────┘
+      │
+      ▼
+  Terminal Output + Saved to chat_history.json</div>
+
+  <h3>Folder Structure</h3>
+  <div class="folder-tree">
+<span class="dir">ai_chatbot/</span>
+├── <span class="file">chatbot.py</span>       <span class="note"># Main chatbot class</span>
+├── <span class="file">personas.py</span>      <span class="note"># Pre-defined system prompts</span>
+├── <span class="file">history.py</span>       <span class="note"># Save/load JSON history</span>
+├── <span class="file">main.py</span>          <span class="note"># CLI entry point with menu</span>
+├── <span class="dir">saved_chats/</span>    <span class="note"># Auto-created, stores .json files</span>
+├── <span class="file">.env</span>
+└── <span class="file">requirements.txt</span>
+  </div>
+
+  <div class="code-label">personas.py</div>
+  <pre>PERSONAS = {
+    <span class="str">"tutor"</span>: {
+        <span class="str">"name"</span>: <span class="str">"Alex the AI Tutor"</span>,
+        <span class="str">"system"</span>: <span class="str">"""You are Alex, a patient and encouraging AI tutor.
+You specialize in explaining complex topics simply.
+Always use analogies, check for understanding, and celebrate progress.
+If someone is confused, try a different explanation approach."""</span>
+    },
+    <span class="str">"coder"</span>: {
+        <span class="str">"name"</span>: <span class="str">"Dev the Code Reviewer"</span>,
+        <span class="str">"system"</span>: <span class="str">"""You are Dev, a senior software engineer and code reviewer.
+Review code for bugs, performance, and best practices.
+Always explain WHY a change is better, not just what to change.
+Use Python best practices and PEP 8 style guidelines."""</span>
+    },
+    <span class="str">"researcher"</span>: {
+        <span class="str">"name"</span>: <span class="str">"Dr. Research"</span>,
+        <span class="str">"system"</span>: <span class="str">"""You are Dr. Research, an expert academic researcher.
+Provide balanced, evidence-based analysis.
+Always distinguish between established facts and opinions.
+Suggest further reading when relevant."""</span>
+    }
+}</pre>
+
+  <div class="code-label">chatbot.py — Core Class</div>
+  <pre><span class="kw">import</span> anthropic
+<span class="kw">from</span> personas <span class="kw">import</span> PERSONAS
+
+<span class="kw">class</span> AIChatbot:
+    <span class="kw">def</span> __init__(self, persona_key: str = <span class="str">"tutor"</span>):
+        self.client = anthropic.Anthropic()
+        self.persona = PERSONAS.get(persona_key, PERSONAS[<span class="str">"tutor"</span>])
+        self.history = []
+        self.total_tokens = <span class="num">0</span>
+
+    <span class="kw">def</span> chat(self, message: str) -> str:
+        self.history.append({<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: message})
+
+        response = self.client.messages.create(
+            model=<span class="str">"claude-opus-4-6"</span>,
+            max_tokens=<span class="num">1024</span>,
+            system=self.persona[<span class="str">"system"</span>],
+            messages=self.history
+        )
+        reply = response.content[<span class="num">0</span>].text
+        self.history.append({<span class="str">"role"</span>: <span class="str">"assistant"</span>, <span class="str">"content"</span>: reply})
+        self.total_tokens += response.usage.input_tokens + response.usage.output_tokens
+
+        <span class="comment"># Trim history if too long (keep last 30 messages)</span>
+        <span class="kw">if</span> len(self.history) > <span class="num">30</span>:
+            self.history = self.history[-<span class="num">30</span>:]
+
+        <span class="kw">return</span> reply
+
+    <span class="kw">def</span> get_stats(self) -> str:
+        <span class="kw">return</span> f<span class="str">"Messages: {len(self.history)} | Tokens used: {self.total_tokens}"</span></pre>
+</div>
+
+<!-- ===== PROJECT 3 ===== -->
+<div class="project-section" id="project3">
+  <div class="project-header">
+    <div class="project-number">03</div>
+    <div class="project-meta">
+      <div class="difficulty-badge" style="background:rgba(255,209,102,.1);color:var(--accent4)">Intermediate · ~4 hours</div>
+      <h2>PDF RAG System</h2>
+      <p>Build a complete document intelligence system that lets you upload any PDF and chat with it using natural language. This is the project most employers want to see — it demonstrates RAG end-to-end.</p>
+      <div class="tech-pills">
+        <span class="pill">Python</span>
+        <span class="pill">ChromaDB</span>
+        <span class="pill">OpenAI Embeddings</span>
+        <span class="pill">Anthropic Claude</span>
+        <span class="pill">PyPDF2</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Architecture</h3>
+  <div class="arch">         INDEXING PHASE (run once per document)
+         ────────────────────────────────────
+PDF File → Text Extraction → Chunking → Embedding → ChromaDB
+
+         QUERY PHASE (runs every question)
+         ────────────────────────────────────
+User Question
+    │
+    ├─→ Embed Question → Similarity Search → Top 3 Chunks
+    │
+    ├─→ Build Context Prompt:
+    │     "Answer using this context: [chunks]
+    │      Question: [user question]"
+    │
+    └─→ Claude API → Grounded Answer with Citations</div>
+
+  <h3>Folder Structure</h3>
+  <div class="folder-tree">
+<span class="dir">pdf_rag/</span>
+├── <span class="file">main.py</span>          <span class="note"># CLI: load PDF, start chat loop</span>
+├── <span class="file">loader.py</span>        <span class="note"># PDF text extraction + cleaning</span>
+├── <span class="file">chunker.py</span>       <span class="note"># Smart chunking with overlap</span>
+├── <span class="file">embedder.py</span>      <span class="note"># OpenAI embedding wrapper</span>
+├── <span class="file">vector_store.py</span>  <span class="note"># ChromaDB CRUD operations</span>
+├── <span class="file">retriever.py</span>     <span class="note"># Similarity search logic</span>
+├── <span class="file">generator.py</span>     <span class="note"># Claude answer generation</span>
+├── <span class="dir">pdfs/</span>           <span class="note"># Drop your PDFs here</span>
+├── <span class="dir">chroma_db/</span>      <span class="note"># Auto-created vector store</span>
+├── <span class="file">.env</span>             <span class="note"># OPENAI_API_KEY + ANTHROPIC_API_KEY</span>
+└── <span class="file">requirements.txt</span>
+  </div>
+
+  <div class="code-label">generator.py — RAG Answer with Citations</div>
+  <pre><span class="kw">import</span> anthropic
+
+client = anthropic.Anthropic()
+
+<span class="kw">def</span> <span class="fn">generate_answer</span>(question: str, chunks: list[dict]) -> str:
+    <span class="str">"""
+    Generate a grounded answer using retrieved chunks.
+    Each chunk has: 'text', 'source', 'page'
+    """</span>
+    <span class="comment"># Build context with source citations</span>
+    context_parts = []
+    <span class="kw">for</span> i, chunk <span class="kw">in</span> enumerate(chunks):
+        context_parts.append(
+            f<span class="str">"[Source {i+1} - Page {chunk.get('page', '?')}]\n{chunk['text']}"</span>
+        )
+    context = <span class="str">"\n\n"</span>.join(context_parts)
+
+    prompt = f<span class="str">"""Answer the question using ONLY the provided context.
+If the answer is not in the context, say "I couldn't find that in the document."
+After your answer, list which sources you used (e.g., [Source 1, Source 3]).
+
+Context:
+{context}
+
+Question: {question}
+
+Answer:"""</span>
+
+    response = client.messages.create(
+        model=<span class="str">"claude-opus-4-6"</span>,
+        max_tokens=<span class="num">800</span>,
+        messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: prompt}]
+    )
+    <span class="kw">return</span> response.content[<span class="num">0</span>].text</pre>
+
+  <div class="code-label">main.py — Complete App Flow</div>
+  <pre><span class="kw">import</span> sys
+<span class="kw">from</span> loader <span class="kw">import</span> load_pdf
+<span class="kw">from</span> chunker <span class="kw">import</span> chunk_text
+<span class="kw">from</span> embedder <span class="kw">import</span> embed_texts
+<span class="kw">from</span> vector_store <span class="kw">import</span> VectorStore
+<span class="kw">from</span> retriever <span class="kw">import</span> retrieve
+<span class="kw">from</span> generator <span class="kw">import</span> generate_answer
+
+<span class="kw">def</span> <span class="fn">main</span>():
+    <span class="kw">if</span> len(sys.argv) < <span class="num">2</span>:
+        <span class="kw">print</span>(<span class="str">"Usage: python main.py path/to/file.pdf"</span>)
+        sys.exit(<span class="num">1</span>)
+
+    pdf_path = sys.argv[<span class="num">1</span>]
+
+    <span class="comment"># Step 1: Index the document</span>
+    <span class="kw">print</span>(f<span class="str">"📄 Loading {pdf_path}..."</span>)
+    pages = load_pdf(pdf_path)
+
+    <span class="kw">print</span>(<span class="str">"✂️  Chunking..."</span>)
+    chunks = []
+    <span class="kw">for</span> page_num, page_text <span class="kw">in</span> enumerate(pages, <span class="num">1</span>):
+        <span class="kw">for</span> chunk <span class="kw">in</span> chunk_text(page_text):
+            chunk[<span class="str">'page'</span>] = page_num
+            chunks.append(chunk)
+
+    <span class="kw">print</span>(f<span class="str">"🔢 Embedding {len(chunks)} chunks..."</span>)
+    texts = [c[<span class="str">'text'</span>] <span class="kw">for</span> c <span class="kw">in</span> chunks]
+    embeddings = embed_texts(texts)
+
+    store = VectorStore(<span class="str">"pdf_docs"</span>)
+    store.add(chunks, embeddings)
+    <span class="kw">print</span>(<span class="str">"✅ Document indexed! Start chatting.\n"</span>)
+
+    <span class="comment"># Step 2: Chat loop</span>
+    <span class="kw">while</span> <span class="kw">True</span>:
+        question = input(<span class="str">"❓ You: "</span>).strip()
+        <span class="kw">if</span> question.lower() <span class="kw">in</span> [<span class="str">'quit'</span>, <span class="str">'exit'</span>]:
+            <span class="kw">break</span>
+        <span class="kw">if</span> <span class="kw">not</span> question:
+            <span class="kw">continue</span>
+
+        relevant_chunks = retrieve(store, question, n=<span class="num">3</span>)
+        answer = generate_answer(question, relevant_chunks)
+        <span class="kw">print</span>(f<span class="str">"\n🤖 Answer: {answer}\n"</span>)
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    main()</pre>
+</div>
+
+<!-- ===== PROJECT 4 ===== -->
+<div class="project-section" id="project4">
+  <div class="project-header">
+    <div class="project-number">04</div>
+    <div class="project-meta">
+      <div class="difficulty-badge" style="background:rgba(255,107,107,.1);color:var(--accent3)">Advanced · ~6 hours</div>
+      <h2>Research Agent</h2>
+      <p>Build a fully autonomous agent that accepts a research topic, searches the web, reads multiple sources, synthesizes information, and produces a structured research report — with zero manual steps.</p>
+      <div class="tech-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Anthropic Tool Use</span>
+        <span class="pill">Serper / Tavily API</span>
+        <span class="pill">BeautifulSoup</span>
+        <span class="pill">Markdown output</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Architecture</h3>
+  <div class="arch">User: "Research the impact of LLMs on software engineering jobs"
+│
+▼
+┌──────────────────────────────────────────────────────┐
+│  Orchestrator Agent (Claude)                         │
+│  System: "You are a research agent. Break the topic  │
+│  into sub-questions, search each, synthesize."       │
+└──────────────────────────────────────────────────────┘
+│  Tool calls (ReAct loop)
+├─→ search_web("LLMs software engineering jobs 2024")
+│        └─→ Returns: [5 article titles + snippets]
+│
+├─→ read_url("https://example.com/article1")
+│        └─→ Returns: full article text
+│
+├─→ read_url("https://example.com/article2")
+│        └─→ Returns: full article text
+│
+├─→ (more searches as needed...)
+│
+└─→ write_report(title, sections, sources)
+         └─→ Saves research_report.md</div>
+
+  <h3>Folder Structure</h3>
+  <div class="folder-tree">
+<span class="dir">research_agent/</span>
+├── <span class="file">agent.py</span>         <span class="note"># Main agent loop</span>
+├── <span class="file">tools.py</span>         <span class="note"># search_web, read_url, write_report</span>
+├── <span class="file">schemas.py</span>       <span class="note"># Tool JSON schemas for Claude</span>
+├── <span class="file">main.py</span>          <span class="note"># CLI entry, takes topic as argument</span>
+├── <span class="dir">reports/</span>        <span class="note"># Output .md reports saved here</span>
+├── <span class="file">.env</span>             <span class="note"># ANTHROPIC_API_KEY + SERPER_API_KEY</span>
+└── <span class="file">requirements.txt</span> <span class="note"># anthropic, requests, beautifulsoup4</span>
+  </div>
+
+  <div class="code-label">tools.py — Research Tools</div>
+  <pre><span class="kw">import</span> requests
+<span class="kw">from</span> bs4 <span class="kw">import</span> BeautifulSoup
+<span class="kw">import</span> os, re
+<span class="kw">from</span> datetime <span class="kw">import</span> datetime
+
+<span class="kw">def</span> <span class="fn">search_web</span>(query: str, num_results: int = <span class="num">5</span>) -> list:
+    <span class="str">"""Search using Serper API (free tier available)."""</span>
+    url = <span class="str">"https://google.serper.dev/search"</span>
+    headers = {<span class="str">"X-API-KEY"</span>: os.environ[<span class="str">"SERPER_API_KEY"</span>]}
+    data = {<span class="str">"q"</span>: query, <span class="str">"num"</span>: num_results}
+
+    response = requests.post(url, headers=headers, json=data)
+    results = response.json().get(<span class="str">"organic"</span>, [])
+
+    <span class="kw">return</span> [{
+        <span class="str">"title"</span>: r.get(<span class="str">"title"</span>),
+        <span class="str">"url"</span>: r.get(<span class="str">"link"</span>),
+        <span class="str">"snippet"</span>: r.get(<span class="str">"snippet"</span>)
+    } <span class="kw">for</span> r <span class="kw">in</span> results]
+
+<span class="kw">def</span> <span class="fn">read_url</span>(url: str, max_chars: int = <span class="num">3000</span>) -> str:
+    <span class="str">"""Scrape and clean text from a URL."""</span>
+    <span class="kw">try</span>:
+        headers = {<span class="str">"User-Agent"</span>: <span class="str">"Mozilla/5.0"</span>}
+        r = requests.get(url, headers=headers, timeout=<span class="num">10</span>)
+        soup = BeautifulSoup(r.text, <span class="str">"html.parser"</span>)
+
+        <span class="comment"># Remove script/style tags</span>
+        <span class="kw">for</span> tag <span class="kw">in</span> soup([<span class="str">"script"</span>, <span class="str">"style"</span>, <span class="str">"nav"</span>, <span class="str">"footer"</span>]):
+            tag.decompose()
+
+        text = soup.get_text(separator=<span class="str">" "</span>, strip=<span class="kw">True</span>)
+        text = re.sub(r<span class="str">'\s+'</span>, <span class="str">' '</span>, text)
+        <span class="kw">return</span> text[:max_chars]
+    <span class="kw">except</span> Exception <span class="kw">as</span> e:
+        <span class="kw">return</span> f<span class="str">"Error reading URL: {e}"</span>
+
+<span class="kw">def</span> <span class="fn">write_report</span>(title: str, content: str, sources: list) -> str:
+    <span class="str">"""Save the research report as a Markdown file."""</span>
+    filename = f<span class="str">"reports/{title.replace(' ', '_')[:50]}.md"</span>
+    os.makedirs(<span class="str">"reports"</span>, exist_ok=<span class="kw">True</span>)
+
+    sources_md = <span class="str">"\n"</span>.join([f<span class="str">"- [{s['title']}]({s['url']})"</span> <span class="kw">for</span> s <span class="kw">in</span> sources])
+
+    report = f<span class="str">"""# {title}
+*Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')}*
+
+{content}
+
+## Sources
+{sources_md}
+"""</span>
+    with open(filename, <span class="str">"w"</span>) <span class="kw">as</span> f:
+        f.write(report)
+    <span class="kw">return</span> f<span class="str">"Report saved to {filename}"</span>
+
+TOOL_MAP = {
+    <span class="str">"search_web"</span>: search_web,
+    <span class="str">"read_url"</span>: read_url,
+    <span class="str">"write_report"</span>: write_report
+}</pre>
+
+  <div class="info-box">
+    <div class="info-label">🎯 Extension Ideas</div>
+    <ul style="font-size:.9rem;margin-top:.5rem;list-style:none;padding:0">
+      <li>→ Add a <code>summarize_source</code> tool to extract key points before storing</li>
+      <li>→ Stream output so users see progress in real-time</li>
+      <li>→ Add a web UI with Flask or Gradio</li>
+      <li>→ Save all sources to a vector DB for follow-up questions</li>
+      <li>→ Add email delivery of the finished report</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page-nav">
+  <a class="btn btn-outline" href="agentic-ai.html">← Agentic AI</a>
+  <span style="color:var(--text-dim);font-size:.85rem">Page 6 of 7</span>
+  <a class="btn btn-primary" href="glossary.html">Next: Glossary →</a>
+</div>
+
+<footer>
+  <p>AI Foundations &nbsp;·&nbsp; <a href="index.html">Home</a> · <a href="glossary.html">Glossary</a></p>
+</footer>
+<script>
+document.getElementById('navLinks') && document.querySelector('.hamburger')
+  .addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+</script>
+</body>
+</html>

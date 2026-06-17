@@ -1,0 +1,24 @@
+/* Shared Styles - AI Learning Site */
+:root {
+  --bg: #0f1117;
+  --bg2: #181c27;
+  --bg3: #1e2436;
+  --card: #1a1f31;
+  --card-hover: #222840;
+  --border: #2a3050;
+  --accent: #6c63ff;
+  --accent2: #00d4aa;
+  --accent3: #ff6b6b;
+  --accent4: #ffd166;
+  --text: #e8eaf6;
+  --text-muted: #8892b0;
+  --text-dim: #4a5580;
+  --code-bg: #0d1117;
+  --nav-h: 64px;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --font-head: 'Sora', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}

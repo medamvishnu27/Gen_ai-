@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Large Language Models — AI Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0f1117;--bg2:#181c27;--bg3:#1e2436;
+  --card:#1a1f31;--card-hover:#222840;--border:#2a3050;
+  --accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--accent4:#ffd166;
+  --text:#e8eaf6;--text-muted:#8892b0;--text-dim:#3a4260;
+  --code-bg:#0d1117;--nav-h:64px;--radius:12px;--radius-sm:6px;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+  --font-head:'Sora','Segoe UI',sans-serif;
+  --font-body:'Inter','Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono','Fira Code',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 2rem;gap:1.5rem}
+.nav-brand{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--accent);text-decoration:none;margin-right:auto}
+.nav-brand span{color:var(--accent2)}
+.nav-links{display:flex;gap:.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:500;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--border)}
+.nav-links a.active{color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;border:none;background:none}
+.hamburger span{width:22px;height:2px;background:var(--text-muted);border-radius:2px}
+.progress-bar{height:3px;background:var(--border)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.page-layout{display:grid;grid-template-columns:240px 1fr;max-width:1200px;margin:0 auto}
+.sidebar{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;padding:2rem 1.5rem;border-right:1px solid var(--border)}
+.sidebar h4{font-family:var(--font-head);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:1rem;font-weight:700}
+.toc{list-style:none}
+.toc a{display:block;color:var(--text-muted);text-decoration:none;font-size:.85rem;padding:.35rem .75rem;border-radius:var(--radius-sm);margin-bottom:.1rem;border-left:2px solid transparent;transition:all .2s}
+.toc a:hover{color:var(--text);border-left-color:var(--accent)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(108,99,255,.08)}
+.content{padding:3rem 3rem 3rem 4rem;min-width:0}
+.page-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);background:rgba(0,212,170,.1);padding:.3rem .75rem;border-radius:20px;margin-bottom:1rem}
+h1{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;margin-bottom:1rem;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(135deg,var(--accent2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-family:var(--font-head);font-size:1.7rem;font-weight:800;margin:3rem 0 1rem;letter-spacing:-.01em;scroll-margin-top:calc(var(--nav-h)+1rem)}
+h3{font-family:var(--font-head);font-size:1.15rem;font-weight:700;margin:1.75rem 0 .6rem;color:var(--accent2)}
+p{color:var(--text-muted);margin-bottom:1rem}
+strong{color:var(--text);font-weight:600}
+ul,ol{color:var(--text-muted);padding-left:1.5rem;margin-bottom:1rem}
+li{margin-bottom:.35rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin:1.5rem 0}
+.card-accent{border-left:3px solid var(--accent)}
+.card-green{border-left:3px solid var(--accent2)}
+.card-red{border-left:3px solid var(--accent3)}
+.card-yellow{border-left:3px solid var(--accent4)}
+.card h4{font-family:var(--font-head);font-weight:700;margin-bottom:.5rem;font-size:1rem}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;overflow-x:auto;margin:1rem 0;font-family:var(--font-mono);font-size:.85rem;line-height:1.6}
+code{font-family:var(--font-mono);font-size:.85rem;background:rgba(108,99,255,.15);padding:.1rem .35rem;border-radius:3px}
+pre code{background:none;padding:0}
+.code-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;margin-bottom:.3rem;font-family:var(--font-mono)}
+.good{color:#4ade80}.bad{color:#f87171}.comment{color:#4a5580}.kw{color:#c084fc}.str{color:#86efac}.num{color:#fbbf24}
+.info-box{background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.2);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.info-box .info-label{font-weight:700;color:var(--accent);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.warn-box{background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.25);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.warn-box .warn-label{font-weight:700;color:var(--accent4);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.green-box{background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.2);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem}
+.green-box .green-label{font-weight:700;color:var(--accent2);margin-bottom:.4rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+/* Token visualizer */
+.token-viz{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0;padding:1.25rem;background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.token{padding:.2rem .6rem;border-radius:4px;font-family:var(--font-mono);font-size:.85rem;font-weight:500}
+/* Analogy card */
+.analogy{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin:1.5rem 0;position:relative;overflow:hidden}
+.analogy::before{content:'💡';position:absolute;right:1.5rem;top:1.5rem;font-size:2rem;opacity:.4}
+.analogy .analogy-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent4);margin-bottom:.5rem}
+/* Diagram */
+.arch-diagram{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:1.5rem 0;font-family:var(--font-mono);font-size:.82rem;line-height:2;overflow-x:auto}
+.flow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0}
+.flow-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.6rem 1.1rem;font-size:.85rem;font-weight:600;white-space:nowrap}
+.flow-arrow{color:var(--text-dim);font-size:1.2rem}
+/* Transformer layers */
+.layers{display:flex;flex-direction:column;gap:.5rem;margin:1.5rem 0}
+.layer{border-radius:var(--radius-sm);padding:.75rem 1.25rem;font-size:.88rem;font-weight:500;display:flex;align-items:center;gap:.75rem}
+.layer-icon{font-size:1.1rem}
+/* Context window vis */
+.context-window{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;overflow:hidden}
+.ctx-bar{height:28px;border-radius:4px;display:flex;align-items:center;padding:0 1rem;font-size:.78rem;font-weight:600;margin-bottom:.5rem;transition:.3s}
+/* Quiz */
+.quiz{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:2rem 0}
+.quiz h4{font-family:var(--font-head);font-weight:700;margin-bottom:1rem}
+.quiz-q{margin-bottom:1.25rem}
+.quiz-q p{color:var(--text);font-weight:500;margin-bottom:.6rem}
+.quiz-options{display:flex;flex-direction:column;gap:.4rem}
+.quiz-options label{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.65rem 1rem;cursor:pointer;font-size:.9rem;transition:.2s}
+.quiz-options label:hover{border-color:var(--accent)}
+.quiz-options input{accent-color:var(--accent)}
+.quiz-btn{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:.65rem 1.5rem;font-weight:600;cursor:pointer;font-size:.9rem;margin-top:.75rem}
+.quiz-result{margin-top:.75rem;font-weight:600;font-size:.9rem;display:none}
+.page-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;border-top:1px solid var(--border);gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#7c74ff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.85rem;color:var(--text-muted)}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:900px){.page-layout{grid-template-columns:1fr}.sidebar{display:none}.content{padding:2rem 1.5rem}}
+@media(max-width:768px){.nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);flex-direction:column;padding:1rem}.nav-links.open{display:flex}.hamburger{display:flex}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html">AI<span>Foundations</span></a>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="prompt-engineering.html">Prompting</a></li>
+    <li><a href="llm.html" class="active">LLMs</a></li>
+    <li><a href="rag.html">RAG</a></li>
+    <li><a href="agentic-ai.html">Agents</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+  </ul>
+</nav>
+<div class="progress-bar"><div class="progress-fill" style="width:42%"></div></div>
+
+<div class="page-layout">
+  <aside class="sidebar">
+    <h4>Contents</h4>
+    <ul class="toc">
+      <li><a href="#what-is-llm">What is an LLM?</a></li>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#embeddings">Embeddings</a></li>
+      <li><a href="#transformer">Transformer</a></li>
+      <li><a href="#context-window">Context Window</a></li>
+      <li><a href="#inference">Inference</a></li>
+      <li><a href="#fine-tuning">Fine-Tuning</a></li>
+      <li><a href="#prompt-flow">Prompt → Output Flow</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#project">Mini Project</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <div class="page-tag">Module 2 — Large Language Models</div>
+    <h1>How <span class="grad">LLMs</span> Actually Work</h1>
+    <p style="font-size:1.05rem;max-width:600px">No magic, no mystery. Under the hood, every ChatGPT, Claude, and Gemini is doing the same core thing. Let's see exactly what.</p>
+
+    <!-- ===== WHAT IS AN LLM ===== -->
+    <h2 id="what-is-llm">What is a Large Language Model?</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      An LLM is a deep learning model trained on <strong>massive amounts of text</strong> to predict what word (token) should come next. "Large" refers to billions of parameters — the adjustable numbers the model learned during training.
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">🍽️ Restaurant Analogy</div>
+      <h3 style="margin-top:.25rem;color:var(--accent4)">The All-Knowing Chef</h3>
+      <p>Imagine a chef who has <strong>read every cookbook, recipe blog, and food review ever written</strong>. Now you say: "I want something warm, Italian, with tomatoes." The chef doesn't look up a recipe — they've internalized so much culinary knowledge they can generate a perfect recipe on the spot.</p>
+      <p>An LLM is that chef — trained on so much text it can generate coherent, contextually appropriate responses without looking anything up.</p>
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">👩‍🏫 Teacher Analogy</div>
+      <h3 style="margin-top:.25rem;color:var(--accent4)">The Super Teacher</h3>
+      <p>Imagine a teacher who has <strong>read every textbook in every subject ever written</strong>. You can ask them anything — math, history, biology, coding — and they'll answer from deep, broad knowledge. LLMs are like this teacher, except instead of remembering facts, they've internalized language patterns so deeply they can answer in any style, format, or level of complexity you ask for.</p>
+    </div>
+
+    <h3>Key LLM Facts</h3>
+    <ul>
+      <li>GPT-4 has an estimated <strong>1.8 trillion parameters</strong></li>
+      <li>Claude 3 was trained on <strong>trillions of tokens</strong> of text</li>
+      <li>Training runs cost <strong>tens of millions of dollars</strong> in compute</li>
+      <li>Despite this, all they do is <strong>predict the next token</strong>, one at a time</li>
+    </ul>
+
+    <!-- ===== TOKENS ===== -->
+    <h2 id="tokens">Tokens — The Alphabet of LLMs</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      A <strong>token</strong> is the basic unit an LLM processes. It's roughly a word or part of a word — typically 3-4 characters. LLMs don't read characters or full words — they read tokens.
+    </div>
+
+    <h3>How Tokenization Works</h3>
+    <p>The sentence "Hello, how are you?" gets split into tokens like this:</p>
+    <div class="token-viz">
+      <span class="token" style="background:rgba(108,99,255,.2);border:1px solid rgba(108,99,255,.4)">Hello</span>
+      <span class="token" style="background:rgba(0,212,170,.2);border:1px solid rgba(0,212,170,.4)">,</span>
+      <span class="token" style="background:rgba(255,107,107,.2);border:1px solid rgba(255,107,107,.4)"> how</span>
+      <span class="token" style="background:rgba(255,209,102,.2);border:1px solid rgba(255,209,102,.4)"> are</span>
+      <span class="token" style="background:rgba(108,99,255,.2);border:1px solid rgba(108,99,255,.4)"> you</span>
+      <span class="token" style="background:rgba(0,212,170,.2);border:1px solid rgba(0,212,170,.4)">?</span>
+    </div>
+
+    <p>A more complex word like "unbelievable" might become: <code>un</code> + <code>believ</code> + <code>able</code> — three tokens.</p>
+
+    <div class="warn-box">
+      <div class="warn-label">💰 Why Tokens Matter for You</div>
+      <p style="margin:0">LLM APIs <strong>charge by token</strong>. Roughly 1,000 tokens ≈ 750 words ≈ 3-4 paragraphs. Being concise in prompts saves money. Code and technical text tend to use more tokens than natural language.</p>
+    </div>
+
+    <div class="code-label">Counting Tokens in Python</div>
+    <pre><span class="kw">import</span> tiktoken  <span class="comment"># pip install tiktoken</span>
+
+<span class="comment"># Encoder for GPT-4 / Claude uses similar tokenization</span>
+encoder = tiktoken.encoding_for_model(<span class="str">"gpt-4"</span>)
+
+text = <span class="str">"Large language models are trained on massive datasets."</span>
+tokens = encoder.encode(text)
+
+<span class="kw">print</span>(f<span class="str">"Text: '{text}'"</span>)
+<span class="kw">print</span>(f<span class="str">"Token count: {len(tokens)}"</span>)       <span class="comment"># 9 tokens</span>
+<span class="kw">print</span>(f<span class="str">"Tokens: {[encoder.decode([t]) for t in tokens]}"</span>)
+<span class="comment"># ['Large', ' language', ' models', ' are', ' trained', ' on', ' massive', ' datasets', '.']</span></pre>
+
+    <!-- ===== EMBEDDINGS ===== -->
+    <h2 id="embeddings">Embeddings — Meaning as Numbers</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      An <strong>embedding</strong> is a list of numbers (a vector) that represents the meaning of a word or sentence. Words with similar meanings have similar embeddings — their vectors are close together in space.
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">🗺️ Search Engine Analogy</div>
+      <h3 style="margin-top:.25rem;color:var(--accent4)">GPS Coordinates for Meaning</h3>
+      <p>Imagine placing every word in the English language on a giant 3D map, where <strong>similar words are physically close to each other</strong>. "Dog" and "puppy" are close. "King" and "queen" are close. "Happy" and "joyful" are close.</p>
+      <p>Embeddings are exactly this — but instead of 3 dimensions (x, y, z), they use <strong>1,536 dimensions</strong> (or more). Computers can find "nearby" words in this space in milliseconds.</p>
+    </div>
+
+    <div class="code-label">What an Embedding Looks Like</div>
+    <pre><span class="comment"># Each word/sentence → a list of ~1536 floats</span>
+embedding_of_king = [<span class="num">0.23</span>, <span class="num">-0.87</span>, <span class="num">0.45</span>, <span class="num">0.12</span>, ...]  <span class="comment"># 1536 numbers</span>
+embedding_of_queen = [<span class="num">0.21</span>, <span class="num">-0.83</span>, <span class="num">0.51</span>, <span class="num">0.09</span>, ...]  <span class="comment"># very similar!</span>
+
+<span class="comment"># Famous analogy: king - man + woman ≈ queen</span>
+<span class="comment"># The math of embeddings captures semantic relationships</span></pre>
+
+    <div class="code-label">Creating Embeddings with OpenAI</div>
+    <pre><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+client = OpenAI()
+
+<span class="kw">def</span> get_embedding(text: str) -> list:
+    response = client.embeddings.create(
+        model=<span class="str">"text-embedding-3-small"</span>,
+        input=text
+    )
+    <span class="kw">return</span> response.data[<span class="num">0</span>].embedding
+
+<span class="kw">def</span> cosine_similarity(v1, v2):
+    <span class="str">"""How similar are two embeddings? 1.0 = identical, 0.0 = unrelated"""</span>
+    return np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2))
+
+e1 = get_embedding(<span class="str">"I love dogs"</span>)
+e2 = get_embedding(<span class="str">"I adore puppies"</span>)
+e3 = get_embedding(<span class="str">"The stock market crashed"</span>)
+
+<span class="kw">print</span>(cosine_similarity(e1, e2))  <span class="comment"># ~0.95 (very similar!)</span>
+<span class="kw">print</span>(cosine_similarity(e1, e3))  <span class="comment"># ~0.12 (unrelated)</span></pre>
+
+    <!-- ===== TRANSFORMER ===== -->
+    <h2 id="transformer">The Transformer — LLM's Brain</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      The <strong>Transformer</strong> is the neural network architecture that powers almost all modern LLMs. Introduced in the 2017 paper "Attention Is All You Need," it processes all tokens simultaneously using a mechanism called <strong>self-attention</strong>.
+    </div>
+
+    <h3>What Self-Attention Does</h3>
+    <p>Consider the sentence: <em>"The bank can guarantee deposits will eventually cover future tuition costs because it was <strong>specifically</strong> designed for this purpose."</em></p>
+    <p>When processing the word "it", the attention mechanism looks at every other word and figures out: <em>what does "it" refer to?</em> It learns that "it" refers to "the bank" — not "tuition" or "deposits".</p>
+
+    <div class="layers">
+      <div class="layer" style="background:rgba(108,99,255,.1);border:1px solid rgba(108,99,255,.2)">
+        <span class="layer-icon">📝</span>
+        <div><strong>Input Layer</strong> — Tokens are converted to embeddings</div>
+      </div>
+      <div class="layer" style="background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2)">
+        <span class="layer-icon">👀</span>
+        <div><strong>Attention Layers (×96)</strong> — Each token "attends to" relevant other tokens</div>
+      </div>
+      <div class="layer" style="background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.2)">
+        <span class="layer-icon">🔗</span>
+        <div><strong>Feed-Forward Layers</strong> — Transform each token independently</div>
+      </div>
+      <div class="layer" style="background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.2)">
+        <span class="layer-icon">📤</span>
+        <div><strong>Output Layer</strong> — Produces a probability over all possible next tokens</div>
+      </div>
+    </div>
+
+    <div class="green-box">
+      <div class="green-label">🎯 Intuition</div>
+      <p style="margin:0">You don't need to understand the math. The key insight is: <strong>transformers learn which words in a sentence are most relevant to each other</strong> — and use that to predict what comes next. Do this at massive scale, and you get ChatGPT.</p>
+    </div>
+
+    <!-- ===== CONTEXT WINDOW ===== -->
+    <h2 id="context-window">Context Window — LLM's Working Memory</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      The <strong>context window</strong> is the maximum number of tokens an LLM can "see" at once — its short-term memory. Everything outside the context window is invisible to the model.
+    </div>
+
+    <div class="context-window">
+      <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem">Context window usage comparison (approximate):</p>
+      <div class="ctx-bar" style="background:rgba(108,99,255,.3);width:8%"><span>GPT-3.5 — 4K tokens</span></div>
+      <div class="ctx-bar" style="background:rgba(0,212,170,.25);width:16%"><span>GPT-4 — 8K tokens</span></div>
+      <div class="ctx-bar" style="background:rgba(255,107,107,.25);width:32%"><span>Claude 3 — 200K tokens</span></div>
+      <div class="ctx-bar" style="background:rgba(255,209,102,.25);width:48%"><span>Gemini 1.5 — 1M tokens</span></div>
+      <p style="font-size:.78rem;color:var(--text-dim);margin-top:.5rem">200K tokens ≈ a full novel (~150,000 words)</p>
+    </div>
+
+    <div class="warn-box">
+      <div class="warn-label">⚠️ The Context Cliff</div>
+      <p style="margin:0">When your conversation exceeds the context window, <strong>the model forgets everything before it</strong>. It's like having a conversation with someone who loses their memory every N words. This is why RAG (next module) is so important — it lets you retrieve only relevant info instead of jamming everything in the context.</p>
+    </div>
+
+    <!-- ===== INFERENCE ===== -->
+    <h2 id="inference">Inference — LLMs Generate, One Token at a Time</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      <strong>Inference</strong> is the process of running a trained model to get an output. The model predicts the next token, appends it, predicts the next token, appends it — repeating until it produces a complete response.
+    </div>
+
+    <div class="code-label">Simplified: What's Happening Inside</div>
+    <pre><span class="comment"># Input: "The capital of France is"</span>
+<span class="comment"># Step 1: Predict next token</span>
+next_token = model.predict(<span class="str">"The capital of France is"</span>)
+<span class="comment"># next_token = " Paris" (probability ~0.97)</span>
+
+<span class="comment"># Step 2: Append and repeat</span>
+next_token = model.predict(<span class="str">"The capital of France is Paris"</span>)
+<span class="comment"># next_token = "." (probability ~0.85)</span>
+
+<span class="comment"># Step 3: End when model predicts [STOP] token</span></pre>
+
+    <h3>Temperature — Controlling Randomness</h3>
+    <p>The model produces probabilities for every possible next token. <strong>Temperature</strong> controls how much randomness is added:</p>
+    <ul>
+      <li><code>temperature=0</code> → Always picks the most likely token (deterministic, factual)</li>
+      <li><code>temperature=0.7</code> → Balanced creativity (most chat AIs use this)</li>
+      <li><code>temperature=1.0</code> → High creativity, more random output</li>
+    </ul>
+
+    <!-- ===== FINE-TUNING ===== -->
+    <h2 id="fine-tuning">Fine-Tuning — Teaching New Tricks</h2>
+
+    <div class="info-box">
+      <div class="info-label">📖 Definition</div>
+      <strong>Fine-tuning</strong> is additional training on a smaller, specialized dataset — after the base model has been pretrained. It teaches the model new behaviors, styles, or domain knowledge.
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">👨‍⚕️ Doctor Analogy</div>
+      <h3 style="margin-top:.25rem;color:var(--accent4)">The Residency Program</h3>
+      <p>A doctor first goes through general medical school (pretraining — learning everything). Then they do a residency in cardiology (fine-tuning — specializing in one area). After fine-tuning, they're still a general doctor, but with deep expertise in their specialty.</p>
+    </div>
+
+    <div class="card card-green">
+      <h4>When to Fine-Tune vs. Prompt Engineer</h4>
+      <table style="width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.75rem">
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="text-align:left;padding:.5rem;color:var(--accent2)">Situation</th>
+          <th style="text-align:left;padding:.5rem;color:var(--accent2)">Best Approach</th>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:.5rem;color:var(--text-muted)">Need specific output format</td>
+          <td style="padding:.5rem;color:var(--text)">Prompt Engineering</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:.5rem;color:var(--text-muted)">Need specialized domain knowledge</td>
+          <td style="padding:.5rem;color:var(--text)">Fine-Tuning + RAG</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:.5rem;color:var(--text-muted)">Need consistent brand voice</td>
+          <td style="padding:.5rem;color:var(--text)">Fine-Tuning</td>
+        </tr>
+        <tr>
+          <td style="padding:.5rem;color:var(--text-muted)">Have &lt;1000 examples</td>
+          <td style="padding:.5rem;color:var(--text)">Few-Shot Prompting</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- ===== PROMPT FLOW ===== -->
+    <h2 id="prompt-flow">Prompt → Output: The Complete Flow</h2>
+    <p>Now let's put it all together. Here's everything that happens when you hit "send" on a message:</p>
+
+    <div class="arch-diagram">
+┌─────────────────────────────────────────────────────────────────┐
+│                    YOUR PROMPT                                  │
+│  "Explain black holes to a 10-year-old."                        │
+└───────────────────────┬─────────────────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    TOKENIZATION                                 │
+│  ["Explain", " black", " holes", " to", " a", " 10", ...]      │
+└───────────────────────┬─────────────────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    EMBEDDING LOOKUP                             │
+│  Each token → 1536-dimension vector                             │
+└───────────────────────┬─────────────────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────────────────┐
+│              TRANSFORMER LAYERS (×96 for big models)           │
+│  • Self-attention: tokens attend to relevant other tokens       │
+│  • Feed-forward: transform each token representation           │
+│  • Repeat 96 times, refining understanding each layer          │
+└───────────────────────┬─────────────────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    TOKEN PREDICTION                             │
+│  Probabilities over entire vocabulary (~50,000 words)          │
+│  "A" → 0.31, "Black" → 0.18, "Imagine" → 0.27, ...            │
+└───────────────────────┬─────────────────────────────────────────┘
+                        │
+                        ▼ (sampling with temperature)
+┌─────────────────────────────────────────────────────────────────┐
+│                OUTPUT (token by token)                          │
+│  "Imagine a vacuum cleaner in space that's so powerful..."     │
+└─────────────────────────────────────────────────────────────────┘
+    </div>
+
+    <!-- ===== QUIZ ===== -->
+    <h2 id="quiz">🧠 Quiz</h2>
+    <div class="quiz">
+      <h4>Test Your LLM Knowledge</h4>
+      <div class="quiz-q">
+        <p>1. What is a "token" in the context of LLMs?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q1" value="a"/> A full sentence</label>
+          <label><input type="radio" name="q1" value="b"/> A chunk of ~3-4 characters, roughly a word or part of a word</label>
+          <label><input type="radio" name="q1" value="c"/> A security key for the API</label>
+          <label><input type="radio" name="q1" value="d"/> The model's attention weight</label>
+        </div>
+      </div>
+      <div class="quiz-q">
+        <p>2. What happens when a conversation exceeds the context window?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q2" value="a"/> The model crashes</label>
+          <label><input type="radio" name="q2" value="b"/> The response gets slower</label>
+          <label><input type="radio" name="q2" value="c"/> The model forgets everything before the window limit</label>
+          <label><input type="radio" name="q2" value="d"/> The API returns an error</label>
+        </div>
+      </div>
+      <div class="quiz-q">
+        <p>3. Setting temperature=0 means:</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q3" value="a"/> The model won't respond</label>
+          <label><input type="radio" name="q3" value="b"/> Maximum creativity</label>
+          <label><input type="radio" name="q3" value="c"/> Always picks the most likely next token (deterministic)</label>
+          <label><input type="radio" name="q3" value="d"/> The model will only return one word</label>
+        </div>
+      </div>
+      <button class="quiz-btn" onclick="gradeQuiz()">Check Answers</button>
+      <div class="quiz-result" id="quiz-result"></div>
+    </div>
+
+    <!-- ===== MINI PROJECT ===== -->
+    <h2 id="project">🛠️ Mini Project: Simple Chatbot Architecture</h2>
+    <div class="card" style="border-color:rgba(0,212,170,.4)">
+      <h4>Goal: Build a Chatbot with Memory</h4>
+      <p>LLMs are stateless — each call is independent. Your job is to maintain conversation history yourself and pass it with each request.</p>
+
+      <div class="code-label">chatbot.py — Full Working Chatbot</div>
+      <pre><span class="kw">import</span> anthropic
+
+client = anthropic.Anthropic()
+
+<span class="kw">def</span> chat():
+    <span class="str">"""Simple chatbot that remembers the conversation."""</span>
+    conversation_history = []
+
+    system_prompt = <span class="str">"""You are a helpful and friendly AI tutor
+    specializing in explaining AI concepts to beginners.
+    Use simple analogies and real-world examples."""</span>
+
+    <span class="kw">print</span>(<span class="str">"🤖 AI Tutor ready! Type 'quit' to exit.\n"</span>)
+
+    <span class="kw">while</span> <span class="kw">True</span>:
+        <span class="comment"># Get user input</span>
+        user_input = input(<span class="str">"You: "</span>).strip()
+        <span class="kw">if</span> user_input.lower() == <span class="str">'quit'</span>:
+            <span class="kw">break</span>
+        <span class="kw">if</span> <span class="kw">not</span> user_input:
+            <span class="kw">continue</span>
+
+        <span class="comment"># Add user message to history</span>
+        conversation_history.append({
+            <span class="str">"role"</span>: <span class="str">"user"</span>,
+            <span class="str">"content"</span>: user_input
+        })
+
+        <span class="comment"># Call Claude with FULL history (this is how memory works!)</span>
+        response = client.messages.create(
+            model=<span class="str">"claude-opus-4-6"</span>,
+            max_tokens=<span class="num">1024</span>,
+            system=system_prompt,
+            messages=conversation_history  <span class="comment"># entire history!</span>
+        )
+
+        assistant_reply = response.content[<span class="num">0</span>].text
+
+        <span class="comment"># Add assistant reply to history</span>
+        conversation_history.append({
+            <span class="str">"role"</span>: <span class="str">"assistant"</span>,
+            <span class="str">"content"</span>: assistant_reply
+        })
+
+        <span class="kw">print</span>(f<span class="str">"\n🤖 Tutor: {assistant_reply}\n"</span>)
+
+        <span class="comment"># Safety: trim history if it gets too long (context window)</span>
+        <span class="kw">if</span> len(conversation_history) > <span class="num">20</span>:
+            <span class="comment"># Keep system prompt intent, remove oldest messages</span>
+            conversation_history = conversation_history[-<span class="num">20</span>:]
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    chat()</pre>
+
+      <h4 style="margin-top:1.5rem">Challenges:</h4>
+      <ul style="color:var(--text-muted);font-size:.9rem;margin-top:.5rem">
+        <li>🟢 Run the chatbot and have a conversation about LLMs</li>
+        <li>🟡 Add a token counter that shows tokens used per response</li>
+        <li>🔴 Add the ability to save/load conversation history from a file</li>
+        <li>⭐ Add different "modes" (formal, casual, expert) that change the system prompt</li>
+      </ul>
+    </div>
+
+    <div class="page-nav">
+      <a class="btn btn-outline" href="prompt-engineering.html">← Prompt Engineering</a>
+      <span style="color:var(--text-dim);font-size:.85rem">Page 3 of 7</span>
+      <a class="btn btn-primary" href="rag.html">Next: RAG →</a>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p>AI Foundations &nbsp;·&nbsp; <a href="index.html">Home</a> · <a href="glossary.html">Glossary</a> · <a href="projects.html">Projects</a></p>
+</footer>
+
+<script>
+function gradeQuiz(){
+  const answers={q1:'b',q2:'c',q3:'c'};
+  let score=0,total=Object.keys(answers).length;
+  for(const[q,correct] of Object.entries(answers)){
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    if(sel&&sel.value===correct)score++;
+  }
+  const r=document.getElementById('quiz-result');
+  r.style.display='block';
+  r.style.color=score===total?'#4ade80':score>=2?'#fbbf24':'#f87171';
+  r.textContent=`${score}/${total} correct! ${score===total?'Perfect! 🎉':'Review the sections above.'}`;
+}
+const headings=document.querySelectorAll('h2[id]');
+const tocLinks=document.querySelectorAll('.toc a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  headings.forEach(h=>{if(h.getBoundingClientRect().top<120)current=h.id});
+  tocLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});
+});
+</script>
+</body>
+</html>

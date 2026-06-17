@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI Foundations — Learn AI from Zero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root{
+  --bg:#0f1117;--bg2:#181c27;--bg3:#1e2436;
+  --card:#1a1f31;--card-hover:#222840;--border:#2a3050;
+  --accent:#6c63ff;--accent2:#00d4aa;--accent3:#ff6b6b;--accent4:#ffd166;
+  --text:#e8eaf6;--text-muted:#8892b0;--text-dim:#3a4260;
+  --code-bg:#0d1117;--nav-h:64px;--radius:12px;--radius-sm:6px;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+  --font-head:'Sora','Segoe UI',sans-serif;
+  --font-body:'Inter','Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono','Fira Code',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(15,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 2rem;gap:1.5rem}
+.nav-brand{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--accent);text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav-brand span{color:var(--accent2)}
+.nav-links{display:flex;gap:.25rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:500;padding:.4rem .75rem;border-radius:var(--radius-sm);transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--border)}
+.nav-links a.active{color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;border:none;background:none}
+.hamburger span{width:22px;height:2px;background:var(--text-muted);border-radius:2px;transition:.3s}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar{height:3px;background:var(--border);position:relative}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:14%}/* page 1 of 7 */
+
+/* ===== HERO ===== */
+.hero{min-height:calc(100vh - var(--nav-h));display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(108,99,255,.15) 0%,transparent 70%)}
+.hero-badge{display:inline-block;background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35rem 1rem;border-radius:20px;margin-bottom:1.5rem}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;line-height:1.1;margin-bottom:1.25rem;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.15rem;color:var(--text-muted);max-width:600px;margin:0 auto 2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:var(--radius-sm);font-weight:600;font-size:.95rem;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#7c74ff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,99,255,.4)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* ===== SECTIONS ===== */
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:.75rem}
+h2{font-family:var(--font-head);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:.5rem;letter-spacing:-.02em}
+h3{font-family:var(--font-head);font-size:1.25rem;font-weight:700;margin-bottom:.75rem}
+p{margin-bottom:1rem;color:var(--text-muted)}
+p:last-child{margin-bottom:0}
+
+/* ===== CARDS ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2.5rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;transition:all .25s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:.3s}
+.card:hover{border-color:rgba(108,99,255,.4);transform:translateY(-4px);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card-icon{font-size:2rem;margin-bottom:1rem}
+.card-tag{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.card a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:.3rem;margin-top:1rem}
+.card a:hover{color:var(--accent2)}
+
+/* ===== ROADMAP ===== */
+.roadmap{display:flex;flex-direction:column;gap:0;margin-top:2.5rem;position:relative}
+.roadmap::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--accent3));opacity:.3}
+.step{display:flex;gap:1.5rem;align-items:flex-start;padding:1.5rem 0}
+.step-num{min-width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:1.1rem;flex-shrink:0;position:relative;z-index:1}
+.step:nth-child(1) .step-num{background:rgba(108,99,255,.2);border:2px solid var(--accent);color:var(--accent)}
+.step:nth-child(2) .step-num{background:rgba(0,212,170,.2);border:2px solid var(--accent2);color:var(--accent2)}
+.step:nth-child(3) .step-num{background:rgba(255,107,107,.2);border:2px solid var(--accent3);color:var(--accent3)}
+.step:nth-child(4) .step-num{background:rgba(255,209,102,.2);border:2px solid var(--accent4);color:var(--accent4)}
+.step:nth-child(5) .step-num{background:rgba(108,99,255,.2);border:2px solid var(--accent);color:var(--accent)}
+.step-body h4{font-family:var(--font-head);font-size:1.05rem;font-weight:700;margin-bottom:.3rem}
+.step-body p{font-size:.9rem;color:var(--text-muted);margin:0}
+
+/* ===== WHAT YOU'LL BUILD ===== */
+.builds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem}
+.build-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem}
+.build-card .icon{font-size:1.5rem;flex-shrink:0}
+.build-card h5{font-family:var(--font-head);font-size:.95rem;font-weight:700;margin-bottom:.25rem}
+.build-card p{font-size:.82rem;margin:0}
+
+/* ===== AI EXPLAINER ===== */
+.explainer-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.explainer-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+.explainer-box .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent);margin-bottom:.5rem}
+.compare-row{display:flex;align-items:center;gap:.75rem;margin:.75rem 0;font-size:.9rem}
+.compare-row .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ===== STATS STRIP ===== */
+.stats{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-inner{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+.stat{text-align:center;padding:2rem 3rem;flex:1;min-width:160px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:var(--font-head);font-size:2.2rem;font-weight:800;color:var(--accent)}
+.stat-label{font-size:.82rem;color:var(--text-muted);margin-top:.25rem}
+
+/* ===== PREREQS ===== */
+.prereq-list{list-style:none;margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.75rem}
+.prereq-list li{display:flex;align-items:center;gap:.75rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem;font-size:.9rem}
+.prereq-list li::before{content:'✓';color:var(--accent2);font-weight:700;font-size:1rem}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;font-size:.85rem;color:var(--text-muted)}
+footer a{color:var(--accent);text-decoration:none}
+
+/* ===== NEXT/PREV ===== */
+.page-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem;border-top:1px solid var(--border);gap:1rem;flex-wrap:wrap}
+.page-nav a{text-decoration:none}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);flex-direction:column;padding:1rem}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .explainer-grid{grid-template-columns:1fr}
+  .stat{border-right:none;border-bottom:1px solid var(--border)}
+  .stat:last-child{border-bottom:none}
+  section{padding:3rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <a class="nav-brand" href="index.html">AI<span>Foundations</span></a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="prompt-engineering.html">Prompting</a></li>
+    <li><a href="llm.html">LLMs</a></li>
+    <li><a href="rag.html">RAG</a></li>
+    <li><a href="agentic-ai.html">Agents</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+  </ul>
+</nav>
+<div class="progress-bar"><div class="progress-fill" style="width:14%"></div></div>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div>
+    <div class="hero-badge">🚀 Free AI Learning Track</div>
+    <h1>Learn <span class="grad">Modern AI</span><br/>from Absolute Zero</h1>
+    <p>A complete, beginner-friendly guide to Prompt Engineering, LLMs, RAG, and Agentic AI — with real projects you'll actually build.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="prompt-engineering.html">Start Learning →</a>
+      <a class="btn btn-outline" href="#roadmap">See the Roadmap</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== STATS ===== -->
+<div class="stats">
+  <div class="stats-inner container">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Learning Modules</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Core AI Topics</div></div>
+    <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Hands-on Projects</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Prerequisites Beyond Basic Python</div></div>
+  </div>
+</div>
+
+<!-- ===== WHAT IS AI ===== -->
+<section style="background:var(--bg)">
+  <div class="container">
+    <span class="section-tag">📖 Start Here</span>
+    <h2>What is AI, really?</h2>
+    <p style="max-width:640px;font-size:1.05rem">Before diving deep, let's make sure we share the same vocabulary. These three terms are often confused — let's untangle them once and for all.</p>
+
+    <div class="explainer-grid">
+      <div class="explainer-box">
+        <div class="label">Traditional AI</div>
+        <h3>Rule-Based Systems</h3>
+        <p>Early AI followed <strong>explicit human-written rules</strong>. A spam filter checks "if email contains 'free money' → mark as spam". No learning happens.</p>
+        <div class="compare-row"><div class="dot" style="background:#ff6b6b"></div>Can't handle things outside its rules</div>
+        <div class="compare-row"><div class="dot" style="background:#ff6b6b"></div>Breaks when data is unexpected</div>
+        <div class="compare-row"><div class="dot" style="background:#00d4aa"></div>Very predictable and explainable</div>
+      </div>
+      <div class="explainer-box">
+        <div class="label">Machine Learning AI</div>
+        <h3>Learning from Data</h3>
+        <p>Instead of rules, ML models <strong>learn patterns</strong> from millions of examples. Show it 1,000,000 spam emails, it figures out the rules itself.</p>
+        <div class="compare-row"><div class="dot" style="background:#00d4aa"></div>Generalizes to new situations</div>
+        <div class="compare-row"><div class="dot" style="background:#00d4aa"></div>Gets better with more data</div>
+        <div class="compare-row"><div class="dot" style="background:#ff6b6b"></div>Can be hard to explain why</div>
+      </div>
+      <div class="explainer-box">
+        <div class="label">Generative AI (What we're learning)</div>
+        <h3>Creating New Content</h3>
+        <p>GenAI models like ChatGPT don't just classify or predict — they <strong>generate brand new text, code, images</strong>. They've learned so much they can create.</p>
+        <div class="compare-row"><div class="dot" style="background:#6c63ff"></div>Writes code, essays, poems</div>
+        <div class="compare-row"><div class="dot" style="background:#6c63ff"></div>Answers questions in natural language</div>
+        <div class="compare-row"><div class="dot" style="background:#6c63ff"></div>The foundation of modern AI products</div>
+      </div>
+      <div class="explainer-box" style="border-color:rgba(108,99,255,.4);background:rgba(108,99,255,.05)">
+        <div class="label">🧠 The Mental Model</div>
+        <h3>The Pyramid of AI</h3>
+        <p style="font-size:.9rem"><strong>AI</strong> is the big umbrella — any machine that mimics intelligence.<br/><br/><strong>Machine Learning</strong> is AI that learns from data.<br/><br/><strong>Deep Learning</strong> is ML using neural networks.<br/><br/><strong>LLMs + GenAI</strong> is deep learning trained on text at massive scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROADMAP ===== -->
+<section id="roadmap" style="background:var(--bg2)">
+  <div class="container">
+    <span class="section-tag">🗺️ Your Path</span>
+    <h2>The Learning Roadmap</h2>
+    <p>We go from "what is a prompt?" to "build an AI agent" — in five steps. Each step builds on the last.</p>
+
+    <div class="roadmap">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Prompt Engineering <span style="font-size:.8rem;color:var(--text-muted);font-weight:400">— Page 2</span></h4>
+          <p>Learn how to talk to AI models effectively. Zero-shot, few-shot, chain-of-thought, role prompting and more.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Large Language Models <span style="font-size:.8rem;color:var(--text-muted);font-weight:400">— Page 3</span></h4>
+          <p>Understand what LLMs actually are under the hood — tokens, embeddings, transformers, context windows.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Retrieval-Augmented Generation <span style="font-size:.8rem;color:var(--text-muted);font-weight:400">— Page 4</span></h4>
+          <p>Give your AI fresh knowledge from documents, databases, and the web using RAG pipelines.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Agentic AI <span style="font-size:.8rem;color:var(--text-muted);font-weight:400">— Page 5</span></h4>
+          <p>Build AI that plans, uses tools, remembers context, and accomplishes multi-step goals autonomously.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>Projects <span style="font-size:.8rem;color:var(--text-muted);font-weight:400">— Page 6</span></h4>
+          <p>Bring it all together: build a Prompt Tutor, AI Chatbot, PDF RAG Assistant, and Research Agent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOPIC CARDS ===== -->
+<section style="background:var(--bg)">
+  <div class="container">
+    <span class="section-tag">📚 All Topics</span>
+    <h2>What You'll Learn</h2>
+    <p>Four core topics, deeply explained with code, diagrams, and examples.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">✍️</div>
+        <div class="card-tag">Module 1</div>
+        <h3>Prompt Engineering</h3>
+        <p>Master 8 prompting techniques. Learn what makes a prompt work — and what doesn't. Build a Prompt Tutor bot.</p>
+        <a href="prompt-engineering.html">Start Module →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <div class="card-tag">Module 2</div>
+        <h3>Large Language Models</h3>
+        <p>Demystify tokens, embeddings, attention, context windows, and fine-tuning with restaurant and teacher analogies.</p>
+        <a href="llm.html">Start Module →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <div class="card-tag">Module 3</div>
+        <h3>RAG — Retrieval-Augmented Generation</h3>
+        <p>Teach AI to read your own documents. Understand chunking, vector search, and embedding stores.</p>
+        <a href="rag.html">Start Module →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <div class="card-tag">Module 4</div>
+        <h3>Agentic AI</h3>
+        <p>Build AI that uses tools, makes plans, remembers conversations, and completes multi-step tasks.</p>
+        <a href="agentic-ai.html">Start Module →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔨</div>
+        <div class="card-tag">Module 5</div>
+        <h3>Projects</h3>
+        <p>Four real-world projects with full architecture, folder structure, and step-by-step build guides.</p>
+        <a href="projects.html">Start Building →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📖</div>
+        <div class="card-tag">Reference</div>
+        <h3>Glossary</h3>
+        <p>Plain-English definitions for every AI term you'll encounter — bookmark this page.</p>
+        <a href="glossary.html">Open Glossary →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT YOU'LL BUILD ===== -->
+<section style="background:var(--bg2)">
+  <div class="container">
+    <span class="section-tag">🔨 Projects</span>
+    <h2>What You'll Build</h2>
+    <p>Theory is nothing without practice. Here are the four projects you'll build from scratch.</p>
+    <div class="builds">
+      <div class="build-card">
+        <div class="icon">🎯</div>
+        <div>
+          <h5>Prompt Tutor Bot</h5>
+          <p>An AI that teaches you prompt engineering by example</p>
+        </div>
+      </div>
+      <div class="build-card">
+        <div class="icon">💬</div>
+        <div>
+          <h5>AI Chatbot</h5>
+          <p>A simple chatbot with memory and personality</p>
+        </div>
+      </div>
+      <div class="build-card">
+        <div class="icon">📑</div>
+        <div>
+          <h5>PDF Chat Assistant</h5>
+          <p>Chat with any PDF document using RAG</p>
+        </div>
+      </div>
+      <div class="build-card">
+        <div class="icon">✈️</div>
+        <div>
+          <h5>AI Travel Planner</h5>
+          <p>An agent that plans trips using tools and the web</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PREREQUISITES ===== -->
+<section style="background:var(--bg)">
+  <div class="container">
+    <span class="section-tag">✅ Before You Start</span>
+    <h2>What You Need</h2>
+    <p>No AI experience needed. Just bring these basics:</p>
+    <ul class="prereq-list">
+      <li>Basic Python — you can write a function and a loop</li>
+      <li>Curiosity about how AI works</li>
+      <li>A free OpenAI or Anthropic account (for projects)</li>
+      <li>A text editor like VS Code installed</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== PAGE NAV ===== -->
+<div class="page-nav container">
+  <span style="color:var(--text-dim);font-size:.9rem">Page 1 of 7 — Home</span>
+  <a class="btn btn-primary" href="prompt-engineering.html">Next: Prompt Engineering →</a>
+</div>
+
+<footer>
+  <p>AI Foundations Learning Site &nbsp;·&nbsp; Built for curious students &nbsp;·&nbsp; <a href="glossary.html">Glossary</a> · <a href="projects.html">Projects</a></p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+</script>
+</body>
+</html>
